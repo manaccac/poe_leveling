@@ -622,7 +622,10 @@ def watch(results):
                              f"moi {tracker.guide.own_streak} suite {tracker.guide.streak} tour {tracker.guide.rounds} en {tracker.guide.spent:.1f} s")
                     spans = [np.linalg.norm(np.array(e) - l.entrance) for l in tracker.guide.own for e in l.exits[:1]
                              ] if tracker.guide else []
-                    only, inner = trusted and one_way(zone, visit and visit[1]), bool(tracker.jump())
+                    inner = bool(tracker.jump())
+                    # avant d'entrer dans une arène (Upper Prison), les portes visibles ne sont pas forcément le chemin
+                    arena = zone in appris.ARENAS and not inner
+                    only = trusted and not arena and one_way(zone, visit and visit[1])
                     # une seule suite, et aucune partie n'y a montré de fausse porte : on la montre, en orange
                     alone = trusted is None and one_way(zone, visit and visit[1])
                     if inner:   # porte intérieure prise : les plans ne montrent que la première partie
@@ -665,7 +668,7 @@ def watch(results):
                         text = i18n.t("sortie_la" if just_there else "porte_la_bas")
                         if only or known_door is not None or lone and len(AREAS.get(zone, {}).get("connection_ids", [])) <= 2:
                             side = seen
-                        elif len(set(AREAS.get(zone, {}).get("connection_ids", []))) > 2:   # caverne ou zone annexe possible
+                        elif arena or len(set(AREAS.get(zone, {}).get("connection_ids", []))) > 2:   # porte intérieure, caverne ou zone annexe
                             text, just_there = i18n.t("porte_a_verifier"), False
                     if quetes.to_town(leg) and just_there:   # le boss, pas une sortie
                         text = i18n.t("cest_ici")
