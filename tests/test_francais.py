@@ -13,6 +13,14 @@ now = capture.capture()
 start, end = now["menus"].index("Nouveau personnage (repartir à zéro)") + 1, now["menus"].index("Langue du jeu") + 1
 del now["menus"][start:end]
 now["menus"].remove("✘ Partager mes parties (anonyme)")   # ajout voulu : le partage
+now["menus"].remove("✘ Mode rush : le plus court")     # ajout voulu : le mode rush
+
+# ajout voulu : les zones à plan unique ont une direction fixe (et Kaom's Dream monte, pas en haut à droite)
+hints = json.loads((Path(__file__).parent.parent / "fleche" / "consignes.json").read_text(encoding="utf-8"))
+for zone, hint in hints.items():
+    if hint.get("fixe"):
+        before["consignes"].pop(zone, None)
+        now["consignes"].pop(zone, None)
 
 
 def before_town(screen):

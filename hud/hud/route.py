@@ -1,7 +1,7 @@
 """Lecture du trajet (format exile-leveling) et suivi de la progression."""
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))   # i18n, partagé avec la flèche
@@ -88,7 +88,66 @@ class Step:
         return [render(hint(raw)) for raw in self.hint_sources]
 
 
-def load_route(league_start=True, library=True, bandit="Kill"):
+# Mode rush : on ne garde que ce qui fait avancer. Acte 1 vérifié sur une vraie partie ; pour les actes 2 à 10,
+# seuls les détours qui ne donnent qu'une récompense (passif, gemme, lab) sont retirés.
+# (première ligne, dernière ligne) comprises ; "a\nb" : la coupe commence à a seulement si b suit
+RUSH_CUTS = (
+    # acte 2 : Chamber of Sins, Fellshrine et Crypt
+    ("➞ {enter|1_2_6_1}", "Kill {kill|Fidelitas"), ("Hand in {quest|a2q6}", "Hand in {quest|a2q5}"),
+    ("{waypoint|1_1_town}\nHand in {quest|a1q9}", "Hand in {quest|a1q9}"),
+    # acte 3 : Catacombs, Library
+    ("➞ {enter|1_3_6}", "{waypoint|1_3_5}"), ("➞ {enter|1_3_17_1}", "{waypoint|1_3_15}"),
+    # acte 4 : Deshret et le lab
+    ("{waypoint|1_4_town}\nHand in {quest|a4q6}", "{waypoint|1_4_3_3}"),
+    # acte 5 : The Reliquary
+    ("➞ {enter|1_5_7}", "{waypoint|1_5_3b}"),
+    # acte 6 : Twilight Strand, Abberath, The Wetlands
+    ("➞ {enter|2_6_1}", "Hand in {quest|a6q4}"), ("➞ {arena|Valley of the Fire Drinker}", "{waypoint|2_6_8}"),
+    ("➞ {enter|2_6_11}", "{waypoint|2_6_10}"),
+    # acte 8 : Bath House et High Gardens
+    ("{waypoint|2_8_6}\n➞ {enter|2_8_5}", "Hand in {quest|a8q4}"),
+    # acte 9 : The Oasis, Garukhan
+    ("{waypoint|2_9_3}", "Hand in {quest|a9q5|a9q5}"), ("➞ {arena|Shrine of the Winds}", "{waypoint|2_9_8}"),
+    # acte 10 : trial de The Ossuary, Vilenta, lab
+    ("➞ {enter|2_10_9}", "{logout}"), ("{waypoint|2_10_7}\nFind and kill {kill|Vilenta}", "Get {crafting|3_Labyrinth_boss_3}"),
+)
+RUSH_ACT1 = (("➞ {enter|1_1_4_1}", "➞ {enter|1_1_5}"),          # (entrée gardée, entrée suivante gardée)
+             ("➞ {enter|1_1_7_1}", "➞ {enter|1_1_7_2}"),
+             ("➞ {arena|The Warden's Quarters}", "{waypoint|1_1_8}"),
+             ("➞ {enter|1_1_11_1}", "➞ {enter|1_1_11_2}"))
+RUSH_DROP = ("Chemist's Strongbox", "{kill|Captain Fairgraves}", "{trial}", "{ascend", "{crafting", "Labyrinth_Airlock",
+             "Platinum Bust", "{quest|a3q11}", "{kill|General Gravicius}", "{quest|a3q8}", "Free {quest_text|Deshret}",
+             "{quest_text|Miasmeter}", "{quest|a5q3}", "{quest_text|Silver Locket}", "{quest|a7q5}",
+             "{quest_text|Kishara's Star}", "{kill|Gruthkul", "{quest|a7q1}", "{quest|a7q9}", "{quest|a7q6}",
+             "{quest_text|Ankh of Eternity}", "{arena|Resurrection Site}", "{kill|Tolman}", "{kill|Gemling Legionnaires}",
+             "{quest|a8q6}", "{quest|a8q7}", "{quest_text|The Storm Blade}", "{quest|a9q3}", "{quest|a9q5|a9q5_offer}")
+
+
+def rush_route(steps):
+    out, until, cut = [], None, None
+    for i, step in enumerate(steps):
+        if cut:
+            cut = None if step.source.startswith(cut) else cut
+            continue
+        if until and step.source.startswith(until[1]):
+            if until[1] == "{waypoint|1_1_8}":
+                step = replace(step, source="➞ {enter|1_1_8}")
+            until = None
+        elif until:
+            continue
+        pair = step.source + "\n" + (steps[i + 1].source if i + 1 < len(steps) else "")
+        last = next((end for start, end in RUSH_CUTS if pair.startswith(start)), None)
+        if last:
+            cut = None if step.source.startswith(last) else last
+            continue
+        if not any(word in step.source for word in RUSH_DROP):
+            out.append(step)
+        until = next((c for c in RUSH_ACT1 if step.source.startswith(c[0])), until)
+    return out
+
+
+def load_route(league_start=True, library=True, bandit="Kill", rush=False):
+    library = library and not rush
     defines = {f"BANDIT_{bandit.upper()}"}
     if league_start:
         defines.add("LEAGUE_START")
@@ -132,6 +191,8 @@ def load_route(league_start=True, library=True, bandit="Kill"):
                         if args[0] in PASSIVES and (len(args) == 1 or args[1] == args[0]):
                             step.quest, step.points = args[0], PASSIVES[args[0]]
                 steps.append(step)
+    if rush:
+        steps = rush_route(steps)
     add_second_rewards(steps)
     for step in steps:
         if ("a1q5", "a1q5") in step.offers:

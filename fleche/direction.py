@@ -676,8 +676,9 @@ def watch(results):
                         elif to_ring and (first is None or first == WAYPOINT_FIRST):
                             show, text = None, i18n.t("cherche_waypoint")
                     # sa barre de vie dit où il est mieux que sa première réplique, qui peut venir de loin
-                    if boss.names(leg) and tracker.path and not tracker.boss_seen:
-                        read = reader.look(image, boss.names(leg), (zone, tracker.generation, tracker.path[-1]))
+                    bosses = boss.names(leg) or boss.of_zone(zone)   # même si le guide s'est trompé d'étape
+                    if bosses and tracker.path and not tracker.boss_seen:
+                        read = reader.look(image, bosses, (zone, tracker.generation, tracker.path[-1]))
                         if read and read[1][:2] == (zone, tracker.generation):
                             tracker.boss, tracker.boss_seen = (read[0], read[1][2]), True
                             note(f"boss {read[0]} : barre de vie lue")
@@ -697,6 +698,10 @@ def watch(results):
                                 show = show if free is None else free
                             text = i18n.t("boss_ici" if near else "vers_boss", nom=name)
                             note(f"boss {name} d'après {memory.own_name} à {np.linalg.norm(spot - here):.0f}")
+                    if not name and tracker.path and tracker.boss is None and tracker.blind < LOST:
+                        if said := boss.heard(fresh, bosses):   # appris, sans détourner la flèche
+                            tracker.boss = (said, tracker.path[-1])
+                            note(f"boss {said} entendu")
                     # le trial passe avant la sortie ; le livre n'est pas toujours lui, donc jamais en vert
                     seen_books = [b for b in tracker.books if b[1] >= 2]
                     if wanted_trial and not tracker.trial_done and seen_books and tracker.path:

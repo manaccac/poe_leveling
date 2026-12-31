@@ -1,4 +1,4 @@
-# PoE Leveling
+# poe_leveling
 
 Un guide à l'écran et une flèche de direction pour le leveling de Path of Exile 1. La flèche apprend de tes parties et, si tu le veux, de celles des autres joueurs.
 
@@ -23,6 +23,8 @@ Rien sans ton accord, demandé au premier lancement. Si tu dis oui : la forme de
 ## Raccourcis
 
 F8 déplacer le guide, F9 le réduire, F10 fermer la flèche.
+
+Menu ☰ → « Mode rush » : le chemin le plus court, sans passifs ni trials.
 
 ## Crédits
 

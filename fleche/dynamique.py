@@ -308,6 +308,16 @@ def idea(guide, path, entrance=None, hint=None, walls=None):
     # parti du waypoint : bon 25 fois sur 35 après ce bout de chemin, au hasard (14 sur 30) avant
     if guide.from_waypoint and (len(path) < 2 or max(np.linalg.norm(p - path[0]) for p in path) < MIN_WALK):
         return None, False
+    if (hint or {}).get("fixe") and not guide.from_waypoint:   # zone à plan unique : sa sortie ne bouge pas
+        layout = next((l for l in guide.plans if len(l.exits) == 1), None)
+        if layout is not None:
+            start = np.asarray(entrance if entrance is not None else path[0] if len(path) else (0.0, 0.0), float)
+            here = np.asarray(path[-1] if len(path) else start, float)
+            goal = start + (np.asarray(layout.exits[0], float) - layout.entrance) * (1.0 if hasattr(layout, "way") else 0.93)
+            if np.linalg.norm(goal - here) > 75:
+                cap = croquis.bearing(here, goal)
+                seen = None if walls is None else issues.corridor(walls, here, cap)
+                return (cap if seen is None else seen), False
     cap, stuck = maybe(guide, path, entrance, hint)
     if cap is None:
         return None, False

@@ -47,7 +47,7 @@ class State:
                      "offset": None, "area": None, "area_level": None, "character": None,
                      "level": None, "quest_points": {}, "progress_v3": None, "x": 12, "y": 90, "log_path": None,
                      "links": True, "stage": None, "needs": ["vitesse"],
-                     "locked": True, "compact": True, "mini": False}
+                     "locked": True, "compact": True, "mini": False, "rush": False}
         if STATE_FILE.exists():
             try:
                 self.data.update(json.loads(STATE_FILE.read_text(encoding="utf-8")))
@@ -62,7 +62,7 @@ class Hud:
     def __init__(self):
         self.state = State()
         d = self.state.data
-        self.tracker = Tracker(load_route(d["league_start"], d["library"], d["bandit"]))
+        self.tracker = Tracker(load_route(d["league_start"], d["library"], d["bandit"], d.get("rush")))
         path = d["log_path"] or next((p for p in CANDIDATES if Path(p).exists()), CANDIDATES[0])
         self.timer = RunTimer(path)
         self.timer.update()
@@ -635,7 +635,7 @@ class Hud:
         progress = self.tracker.snapshot()
         d = self.state.data
         d.update(changes)
-        self.tracker = Tracker(load_route(d["league_start"], d["library"], d["bandit"]))
+        self.tracker = Tracker(load_route(d["league_start"], d["library"], d["bandit"], d.get("rush")))
         self.tracker.restore(progress)
         self.roster.tracker = self.tracker
         self.plan_gems()
@@ -652,9 +652,9 @@ class Hud:
         for act in range(1, 11):
             acts.add_command(label=i18n.t("acte", acte=act), command=lambda a=act: self.jump(a))
         menu.add_cascade(label=i18n.t("menu_aller_acte"), menu=acts)
-        for key, text in (("league_start", "menu_premier_perso"), ("library", "menu_library")):
-            mark = "✔" if d[key] else "✘"
-            menu.add_command(label=f"{mark} {i18n.t(text)}", command=lambda k=key: self.reload(**{k: not d[k]}))
+        for key, text in (("league_start", "menu_premier_perso"), ("library", "menu_library"), ("rush", "menu_rush")):
+            mark = "✔" if d.get(key) else "✘"
+            menu.add_command(label=f"{mark} {i18n.t(text)}", command=lambda k=key: self.reload(**{k: not d.get(k)}))
         mark = "✔" if sharing().reglages()["envoi"] else "✘"
         menu.add_command(label=f"{mark} {i18n.t('menu_partage')}", command=self.toggle_sharing)
         bandits = tk.Menu(menu, tearoff=0)

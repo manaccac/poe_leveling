@@ -27,6 +27,12 @@ def names(leg):
     return [s["nom"] for s in (leg or {}).get("faire", []) if s.get("type") == "tue" and s["nom"] != "Everything"]
 
 
+def of_zone(zone):
+    """Tous les boss à tuer dans cette zone, quelle que soit l'étape : le guide peut se tromper d'étape."""
+    legs = json.loads((ROOT / "quetes.json").read_text(encoding="utf-8"))
+    return list(dict.fromkeys(n for leg in legs if leg["zone"] == zone for n in names(leg)))
+
+
 def heard(text, wanted):
     """Le boss de `wanted` qui parle dans ces lignes du journal, ou None."""
     for who in LINE.findall(text):
@@ -62,7 +68,7 @@ class Memory:
                 visit = json.loads(record.read_text(encoding="utf-8"))
                 boss = visit.get("boss")
                 if (record.stem in appris.DAMAGED or not boss or boss["nom"] != name
-                        or patch and visit.get("patch") != patch or visit["portes"][:1] != [visit["entree"]]):
+                        or patch and visit.get("patch") != patch or not appris.entry_known(visit)):
                     continue
                 layout = appris.Learned(record, visit, [boss["pos"]], who)
             except (OSError, ValueError, KeyError, TypeError, IndexError, cv2.error):

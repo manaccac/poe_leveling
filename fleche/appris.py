@@ -32,13 +32,15 @@ class Learned:
         self.known = np.zeros(seen.shape, np.uint8)   # ce que cette partie avait vraiment pu dessiner
         cv2.polylines(self.known, [np.array([visit["entree"]] + visit["trajet"], np.int32)], False, 1, 150)
         self.walk = itineraire.dense(np.array([visit["entree"]] + visit["trajet"], float) - self.entrance)
-        first = 0 if visit.get("waypoint") else 1   # la première porte est l'entrée, sauf depuis le waypoint
-        self.doors = [np.array(p, float) - self.entrance for p in visit["portes"][first:]]
+        # les autres portes que l'entrée ; depuis le waypoint, aucune n'est l'entrée
+        entry = None if visit.get("waypoint") else visit["entree"]
+        self.doors = [np.array(p, float) - self.entrance for p in visit["portes"] if p != entry]
         self.distance = cv2.distanceTransform(1 - self.walls, cv2.DIST_L2, 3)
         self.way = way_of(visit, exits[0])
 
 
 JUMP = 150            # la map a été perdue entre deux points : on ne sait pas ce qu'il y a entre
+SANS_PORTE = {"1_1_8"}   # Prisoner's Gate : la porte d'entrée n'a pas d'icône, on part de là où tu apparais
 ARENAS = {"1_1_7_2", "2_6_7_2"}   # la porte de sortie mène à une arène dans la même zone, la map saute ensuite
 
 
@@ -110,13 +112,18 @@ def pair_doors(parties):
 DAMAGED = set(json.loads((ROOT / "abimees.json").read_text(encoding="utf-8"))["parties"])   # maps mélangées par un bug
 
 
+def entry_known(visit):
+    """Vrai si on sait par où tu es entré : sa porte a été vue (pas forcément la première), ou la zone n'en montre pas."""
+    return visit["entree"] in visit["portes"] or visit["zone"] in SANS_PORTE and visit["entree"] == visit["trajet"][0]
+
+
 def usable(record, visit, going_to, who="moi-", from_waypoint=False):
     """La partie comme plan, ou None : il faut être parti du même genre d'endroit (porte ou waypoint)
     et avoir un chemin jusqu'à la sortie."""
     if from_waypoint:
         entered_by_door = bool(visit.get("waypoint"))
     else:
-        entered_by_door = not visit.get("waypoint") and visit["portes"] and visit["portes"][0] == visit["entree"]
+        entered_by_door = not visit.get("waypoint") and entry_known(visit)
     exits = exits_of(visit, going_to)
     if entered_by_door and exits:
         layout = Learned(record, visit, exits, who)

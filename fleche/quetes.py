@@ -22,6 +22,12 @@ def touch(one, other):
     return any(b in AREAS.get(a, {}).get("connection_ids", []) for a, b in ((one, other), (other, one)))
 
 
+RUSH_KILLS = {"Hailrake", "The Dweller of the Deep", "Captain Fairgraves", "General Gravicius", "Abberath",
+              "Ryslatha", "Gruthkul", "Gemling Legionnaires",
+              "Yugul", "Shakari", "Garukhan",
+              "Vilenta"}   # facultatifs (voir hud/route.py)
+
+
 class Quest:
     def __init__(self):
         self.legs = json.loads((ROOT / "quetes.json").read_text(encoding="utf-8"))
@@ -65,7 +71,25 @@ class Quest:
         return self.next(self.at)
 
     def follow(self, zone):
-        """Étape d'après le HUD (la référence : il se corrige avec ses flèches), ou None s'il n'a rien pour ici."""
+        """Étape d'après le HUD (la référence : il se corrige avec ses flèches), ou None s'il n'a rien pour ici.
+
+        Sauf quand l'étape en cours a un boss et que celle du HUD n'en a pas : il a sans doute décroché, on garde le boss."""
+        before = self.at
+        leg = self._follow(zone)
+        try:
+            rush = bool(json.loads(HUD.read_text(encoding="utf-8")).get("rush"))
+        except (OSError, ValueError, AttributeError):
+            rush = False
+        skip = RUSH_KILLS | {"Everything"} if rush else {"Everything"}   # en rush, les boss facultatifs ne comptent pas
+        kills = lambda step: [s for s in step["faire"] if s["type"] == "tue" and s["nom"] not in skip]
+        if leg and before is not None and self.legs[before]["zone"] == zone and kills(self.legs[before]) and not kills(leg):
+            self.at = before
+            if rush:   # le boss reste à tuer, mais la suite est celle du HUD (à pied, sans retour en ville)
+                return {"zone": zone, "faire": kills(self.legs[before]), "mode": leg["mode"], "vers": leg.get("vers")}
+            return None
+        return leg
+
+    def _follow(self, zone):
         try:
             state = json.loads(HUD.read_text(encoding="utf-8"))
             suite = state["suite"]
@@ -229,9 +253,10 @@ def say(step):
 
 
 def trials_wanted():
-    """Faux si le HUD dit que les trials sont déjà faits (option « Premier perso de la ligue » décochée)."""
+    """Faux si le HUD dit que les trials sont déjà faits (option « Premier perso de la ligue » décochée) ou en mode rush."""
     try:
-        return json.loads(HUD.read_text(encoding="utf-8")).get("league_start", True)
+        state = json.loads(HUD.read_text(encoding="utf-8"))
+        return state.get("league_start", True) and not state.get("rush")   # en rush, pas de trial
     except (OSError, ValueError, AttributeError):
         return True
 

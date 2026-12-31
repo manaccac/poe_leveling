@@ -32,6 +32,14 @@ assert hud("1_4_4_3", None, arena, [*seen, "1_4_5_1", "1_4_5_2"]) == "tue King K
 assert hud("1_2_4", None, "waypoint vers The Riverways", ["1_2_7"]) == "tue Kraityn → TP ou déco → The Riverways"
 assert hud("2_6_11", None, "waypoint vers The Riverways").startswith("tue Ryslatha")
 assert hud("2_6_11", None, "waypoint vers The Beacon") == "TP ou déco → The Beacon"   # pas de waypoint dans cette zone
+# vu en jeu : le HUD avait décroché et la flèche montrait le waypoint au lieu de King Kaom (ou de Brutus)
+for zone, before, target, words in (("1_4_4_3", "1_4_4_1", None, "waypoint vers Highgate"),
+                                    ("1_1_7_2", "1_1_7_1", "1_1_town", "sors vers Lioneye's Watch")):
+    quest = quetes.Quest()
+    step = quest.enter(zone, before)
+    hud(zone, target, words)
+    at = quest.at
+    assert quest.follow(zone) is None and quest.at == at, (zone, step)
 quest = quetes.Quest()
 assert "parle à Weylam" in quetes.line(next(leg for leg in quest.legs if leg["zone"] == "2_6_14"))
 assert sum(len(leg.get("livres", [])) for leg in quest.legs) == 24   # tous les livres de la campagne

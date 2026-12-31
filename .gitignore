@@ -10,6 +10,5 @@ fleche/captures/
 fleche/partage*.json
 fleche/quete_etat.json
 fleche/reglages.json
-fleche/abimees.json
 hud/state.json
 hud/*.xml
