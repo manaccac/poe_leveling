@@ -1,34 +1,76 @@
 # poe_leveling
 
-Un guide à l'écran et une flèche de direction pour le leveling de Path of Exile 1. La flèche apprend de tes parties et, si tu le veux, de celles des autres joueurs.
+A leveling helper for **Path of Exile 1**: an on-screen guide that tells you what to do next, and an arrow that shows you where to go. The arrow learns from your own runs and, if you agree, from other players' runs.
 
-## Installer
+**[Download the latest release](https://github.com/manaccac/poe_leveling/releases/latest)** (Windows)
 
-1. Télécharge `PoELeveling-amis.zip` dans la page **Releases**.
-2. Décompresse tout le dossier.
-3. Lance le jeu, puis `PoELeveling.exe`. Si Windows proteste : « Informations complémentaires », puis « Exécuter quand même ».
+## Install
 
-Il faut Windows, le jeu en anglais, en 1920×1080, en plein écran fenêtré.
+1. Download `PoELeveling-amis.zip` from the release page.
+2. Unzip the whole folder (keep `app` and `_internal` next to the exe).
+3. Start the game, then run `PoELeveling.exe`. Windows may warn that the app is unknown because it is not signed: click **More info**, then **Run anyway**.
 
-## Réglages du jeu (Options > Map)
+**Requirements:** game client in English, 1920×1080, windowed fullscreen.
 
-![Réglages de la map](reglages-map.png)
+**Language:** the tool starts in French. To switch, open the guide menu **☰** and choose the interface language (English, Spanish or French).
 
-Garde la grande map affichée (Tab). Si un réglage est faux, la flèche le dit et n'enregistre rien.
+## Game settings (required for the arrow)
 
-## Ce qui est partagé
+In the game, open **Options**, section **Map**:
 
-Rien sans ton accord, demandé au premier lancement. Si tu dis oui : la forme des zones de la campagne, ton trajet, les portes et les boss. Ni capture d'écran, ni nom de compte ou de personnage, ni build. Les maps de fin de jeu ne sont pas enregistrées.
+| Setting | Value |
+|---|---|
+| Show Corner Map | checked |
+| Auto-Center Map | checked |
+| Landscape Transparency | all the way left |
+| Map Transparency | all the way right |
+| Map Zoom | all the way left |
 
-## Raccourcis
+![Map settings](reglages-map.png)
 
-F8 déplacer le guide, F9 le réduire, F10 fermer la flèche.
+Keep the large map displayed (**Tab**): this is what the arrow reads. If a setting is wrong, the arrow tells you and records nothing.
 
-Menu ☰ → « Mode rush » : le chemin le plus court, sans passifs ni trials.
+## How it works
 
-## Crédits
+### 1. The guide
 
-- Plans de zones : [Exile-UI](https://github.com/Lailloken/Exile-UI), licence MIT.
-- Données de route : [exile-leveling](https://github.com/HeartofPhos/exile-leveling), licence MIT.
+<img src="docs/guide.png" alt="The guide panel" width="375">
 
-Projet de fan, sans lien avec Grinding Gear Games.
+It follows the zones you enter (read from the game's log file) and shows what to do here, what comes next, the quest passives you have, and tips for the gear you need. It can also import a Path of Building build to tell you when to get your gems.
+
+### 2. The arrow
+
+The arrow compares the map you are uncovering with known zone layouts and earlier runs, then points to where you need to go: the exit, the waypoint or the boss. When it is not sure, it says so.
+
+![Arrow pointing to the exit](docs/arrow-exit.png)
+
+![Arrow with the zone objectives](docs/arrow-objectives.png)
+
+![Arrow in a boss zone](docs/arrow-boss.png)
+
+*These in-game screenshots come from an earlier version with the French interface. The arrow now circles your character like a compass.*
+
+### 3. It learns
+
+Each campaign zone you cross is saved as a new plan: the shape of the map, your path, the doors and the boss positions. The next time a similar layout shows up, the arrow can use it.
+
+### Rush mode
+
+Menu **☰** → **Rush mode: shortest path** removes side objectives, trials and labs, so you only do what moves you forward. You miss passives, gems and ascendancy: use it for a throwaway character, for example to collect map data. Only act 1 has been checked on a real run; tell us if a door is closed in a later act.
+
+## Controls
+
+- **F8**: lock or unlock the guide, to move it
+- **F9**: change the guide size (detailed, compact, mini)
+- **F10**: close the arrow
+
+## What is shared
+
+Nothing without your consent, asked at first launch (menu **☰** → **Share my runs**). If you say yes: the shape of campaign zones, your path, doors and boss positions. No screenshots, no account or character names, no build. Endgame maps are not recorded.
+
+## Credits
+
+- Zone plans: [Exile-UI](https://github.com/Lailloken/Exile-UI), MIT license.
+- Route data: [exile-leveling](https://github.com/HeartofPhos/exile-leveling), MIT license.
+
+This is a fan project, not affiliated with or endorsed by Grinding Gear Games.
