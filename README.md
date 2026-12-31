@@ -44,6 +44,12 @@ The arrow compares the map you are uncovering with known zone layouts and earlie
 
 The arrow circles your character like a compass.
 
+<img src="docs/arrow-mud-flats.png" alt="The arrow in The Mud Flats" width="520">
+
+<img src="docs/arrow-caverns.png" alt="The arrow with its caption" width="420">
+
+*Green means sure, orange means maybe. Screenshots show the French interface.*
+
 ### 3. It learns
 
 Each campaign zone you cross is saved as a new plan: the shape of the map, your path, the doors and the boss positions. The next time a similar layout shows up, the arrow can use it.
