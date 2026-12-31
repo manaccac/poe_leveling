@@ -36,6 +36,7 @@ import dynamique
 from guide import Guide
 from capture_minimap import AREA, LOG, game_box
 import issues
+import morceaux
 import partage_layouts
 from minimap import MASKED, ROOT, borders, lines, unexplored
 
@@ -491,6 +492,7 @@ def watch(results):
     # les comparaisons de plans tournent à côté : sans ça, elles retardent de plusieurs secondes les premières images
     sys.setswitchinterval(0.0005)
     tracker, zone, before, saved = Tracker(), None, last_area()[0], 0.0
+    doubt = morceaux.Doubt(ROOT / "atlas")
     offset = LOG.stat().st_size  # on attend la prochaine zone : il faut voir l'entrée
     if "relais" in sys.argv:     # relancé juste après un changement de zone : on la reprend depuis son début
         before, offset = last_area(2)[0], last_area()[1]
@@ -696,6 +698,11 @@ def watch(results):
                             text = quetes.say(first) if first == WAYPOINT_FIRST else i18n.t("dabord", but=quetes.say(first))
                         elif to_ring and (first is None or first == WAYPOINT_FIRST):
                             show, text = None, i18n.t("cherche_waypoint")
+                    # flèche verte d'après un plan, contredite par des morceaux d'anciennes maps : orange
+                    if sure and guess and show == guess["cap"] and tracker.path and doubt.against(
+                            zone, tracker.canvas, tracker.path[-1] / 2, show):
+                        sure, text = False, dynamique.text(None, hint, show, False)
+                        note("morceaux pas d'accord")
                     # sa barre de vie dit où il est mieux que sa première réplique, qui peut venir de loin
                     bosses = boss.names(leg) or boss.of_zone(zone)   # même si le guide s'est trompé d'étape
                     if bosses and tracker.path and not tracker.boss_seen:
