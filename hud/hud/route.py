@@ -308,6 +308,15 @@ class Tracker:
         previous = self.previous
         if not is_town(area_id):
             self.previous = area_id
+        # Un acte d'avant, rejoué : deux zones d'affilée qui se suivent (hors ville) disent où tu en es vraiment.
+        if act and self.current is not None and act < self.legs[self.current].act and not is_town(area_id) \
+                and previous and area_act(previous) == act:
+            zones = [(i, leg.target) for i, leg in enumerate(self.legs) if leg.act == act and not is_town(leg.target)]
+            replay = next((i for (_, before), (i, target) in zip(zones, zones[1:])
+                           if before == previous and target == area_id), None)
+            if replay is not None:
+                self.skip_to(replay)
+                return True
         # Passer du boss d'un acte à la première zone du suivant : cet acte commence vraiment maintenant.
         # Tout ce qui y était coché venait d'un autre personnage.
         first = next((i for i, leg in enumerate(self.legs) if leg.target == area_id), 0)

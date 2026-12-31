@@ -47,3 +47,19 @@ other = Tracker(rush)
 other.restore(progress)
 assert other.legs[other.current].act == 1
 print("rush OK :", len(zones), "zones à l'acte 1")
+
+# vu en jeu : acte 1 rejoué alors que le guide était à l'acte 2
+for steps in (normal, rush):
+    tracker = Tracker(steps)
+    tracker.jump_to_act(2)
+    for zone in ("1_1_town", "1_1_2"):
+        tracker.enter(zone)
+    assert tracker.legs[tracker.current].act == 2          # une seule zone : pas encore sûr
+    tracker.enter("1_1_3")
+    assert tracker.legs[tracker.current].target == "1_1_3", tracker.legs[tracker.current].target
+    tracker.enter("1_1_4_1")
+    assert tracker.legs[tracker.current].target == "1_1_4_1"
+    tracker.jump_to_act(2)
+    tracker.enter("1_1_town")                              # un passage en ville d'avant ne recule rien
+    assert tracker.legs[tracker.current].act == 2
+print("acte rejoué OK")
