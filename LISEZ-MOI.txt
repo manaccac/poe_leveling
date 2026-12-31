@@ -1,0 +1,24 @@
+PoE Leveling : guide en jeu et flèche de direction (Path of Exile 1)
+
+1. Décompresse tout le dossier (garde app et _internal à côté de l'exe).
+2. Lance Path of Exile, puis double-clique sur PoELeveling.exe.
+   Windows peut avertir que l'application est inconnue (elle n'est pas signée) :
+   « Informations complémentaires » puis « Exécuter quand même ».
+3. Au premier lancement, l'outil propose de partager tes parties. Rien ne part sans ton « Oui » ;
+   tu peux changer d'avis dans le menu ☰.
+
+RÉGLAGES DU JEU, obligatoires pour la flèche (Options, rubrique Map, voir reglages-map.png) :
+  - Show Corner Map : coché
+  - Auto-Center Map : coché
+  - Landscape Transparency : tout à gauche
+  - Map Transparency : tout à droite
+  - Map Zoom : tout à gauche
+Et garde la grande map affichée en jeu (touche Tab) : c'est elle que la flèche lit.
+Si un réglage est faux, la flèche te le dit et n'enregistre rien.
+
+Prévu pour un jeu en anglais, en 1920x1080, en mode fenêtré plein écran.
+F8 verrouille le guide, F9 change sa taille (détaillé, compact, mini), F10 ferme la flèche.
+
+---
+In English: unzip everything, start the game, run PoELeveling.exe. Menu ☰ to share runs (off by default).
+Game in English, 1920x1080, windowed fullscreen.

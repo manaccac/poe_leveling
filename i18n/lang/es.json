@@ -1,0 +1,599 @@
+{
+ "nom": "Español",
+ "textes": {
+  "waypoint_vers": "Waypoint → {zone}",
+  "prends_waypoint": "Usa el waypoint → {zone}",
+  "waypoint": "waypoint",
+  "quete_de": "«{nom}» a {pnj}",
+  "quete_seule": "«{nom}»",
+  "le_portail": "el portal",
+  "un_portail": "un portal",
+  "labyrinth": "Haz el Labyrinth ({difficulte})",
+  "fragment_waypoint_get": "el waypoint",
+  "fragment_logout": "Logout (vuelta a la ciudad)",
+  "fragment_trial": "el Trial of Ascendancy",
+  "fragment_crafting": "la receta de artesanía",
+  "tous_les_monstres": "todos los monstruos",
+  "rentrer_par_portail": "Abre un portal y vuelve a la ciudad",
+  "avec_recettes": "{texte}: {recettes}",
+  "suffixe_quicksilver": " (toma la Quicksilver Flask)",
+  "recette_courte": "Receta: {noms}",
+  "court_quicksilver": "Toma la Quicksilver Flask",
+  "rendre_quetes": "Entregar misiones: {qui}",
+  "titre": "Acto {acte}  ·  pasivas de misión {faits}/{total}",
+  "acte": "Acto {acte}",
+  "zone_inconnue": "zona desconocida",
+  "waypoint_a_prendre": "📌 ACTIVA EL WAYPOINT AQUÍ, volverás por él",
+  "waypoint_ici": "📌 Esta zona tiene un waypoint",
+  "xp_pleine": "XP completa",
+  "trop_haut": "nivel demasiado alto, avanza",
+  "trop_bas": "nivel demasiado bajo, XP reducida",
+  "niveaux": "Tú {toi} · zona {zone} · {verdict}",
+  "campagne_finie": "Campaña terminada 🎉",
+  "a_faire_ici": "QUÉ HACER AQUÍ",
+  "passifs": {
+   "one": "★ +{n} pasiva",
+   "other": "★ +{n} pasivas"
+  },
+  "en_recompense": "💎 Como recompensa: {gemmes}",
+  "acheter_gemmes": "💎 Comprar a {pnj}: {gemmes}",
+  "waypoint_si_pris": "🌀 Waypoint → {zone} (si lo tienes)",
+  "puis": "luego ",
+  "sinon_a_pied": "si no, a pie: {chemin}",
+  "recompense": "🎁 RECOMPENSA (gratis)",
+  "acheter_chez": "💰 COMPRAR a {pnj}",
+  "ensuite": "DESPUÉS, EN ORDEN",
+  "va_a": "Ve a {etape}",
+  "dabord_waypoint": "🌀 Primero waypoint → {zone} (si lo tienes)",
+  "active_waypoint": "📌 activa su waypoint",
+  "il_me_manque": "ME FALTA…",
+  "a_l_etabli": "En el banco de trabajo: {recettes}",
+  "rang": "{nom} (rango {rang})",
+  "kitava": "Fin del acto {acte}: Kitava quita un 30 % a tus resistencias, prepáralas.",
+  "choisi_a_la_main": " (elegido a mano)",
+  "mes_liens": "MIS ENLACES · {etape}{suffixe}",
+  "prochaines_gemmes": "PRÓXIMAS GEMAS",
+  "maintenant": "AHORA",
+  "acheter_a": "Comprar a {pnj}",
+  "recompense_gratuite": "Recompensa gratis",
+  "apres_quete": "después de «{nom}»",
+  "a_poser": "se usa a niv. {niveau}",
+  "niveau_court": "niv. {niveau}",
+  "gemme_niveau": "{nom} (niv. {niveau})",
+  "gemme_acte": "acto {acte} · {source}",
+  "quete": "misión",
+  "drop_echange": "drop / intercambio",
+  "gemmes": "Gemas",
+  "chrono": "⏱ Acto {acte}  {temps}",
+  "chrono_record": "  (récord {temps})",
+  "chrono_total": "{texte}   total {temps}",
+  "chrono_attente": "⏱ empieza al crear un personaje",
+  "passifs_manquants": "⚠ Pasivas que faltan (último /passives): {quetes}",
+  "journal_non_lu": "⚠ Mensajes del juego no reconocidos en este idioma: no se leen el nivel ni las pasivas",
+  "build_pob": "Build de PoB",
+  "import_pob": "Importar PoB",
+  "build_illisible": "Build ilegible: {erreur}",
+  "mes_temps": "Mis tiempos por acto",
+  "colonne_acte": "Acto",
+  "record": "Récord",
+  "menu_aller_acte": "Ir a un acto",
+  "menu_premier_perso": "Primer personaje de la liga (Trials, extras)",
+  "menu_partage": "Compartir mis partidas (anónimo)",
+  "partage_accueil": "¿Quieres compartir tus partidas con otros jugadores?\n\nSÍ: la flecha envía la forma de las zonas que recorres, tu trayecto, las puertas y los jefes, y recibe los de otros. Se vuelve más precisa, también en mapas que nunca has jugado.\n\nNO: solo aprende de tus propias partidas, en tu PC.\n\nNunca se envían capturas de pantalla ni nombres de cuenta o de personaje. Puedes cambiar de opinión cuando quieras en el menú ☰.",
+  "partage_explication": "La flecha envía al servidor la forma de las zonas que recorres y tu trayecto, y recibe los de otros jugadores. Ni nombre de cuenta ni de personaje, ni capturas. ¿Activar?",
+  "menu_library": "Pasar por la Library (gemas)",
+  "menu_tuer_trois": "Matar a los tres (+1 pasiva)",
+  "menu_aider": "Ayudar a {nom}",
+  "menu_bandits": "Bandidos (acto 2)",
+  "menu_presse_papiers": "Desde el portapapeles (código, pobb.in, pastebin)",
+  "menu_fichier": "Desde un archivo .xml…",
+  "menu_retirer": "Quitar el build",
+  "menu_importer": "Importar un PoB",
+  "menu_auto": "Automático",
+  "menu_etape_gemmes": "Etapa de gemas",
+  "menu_liens": "Mostrar mis enlaces",
+  "menu_nouveau": "Nuevo personaje (empezar de cero)",
+  "menu_langue": "Idioma de la interfaz",
+  "menu_langue_jeu": "Idioma del juego",
+  "journal_inconnu": "{nom} (sin nivel ni pasivas)",
+  "sors_vers": "sal hacia {zone}",
+  "waypoint_pour": "waypoint a {zone}",
+  "rentre_en_ville": "vuelve a la ciudad",
+  "tp_ou_deco": "TP o logout",
+  "livres_de": {
+   "one": "libro ({qui})",
+   "other": "libros ({qui})"
+  },
+  "parle_livres": {
+   "one": "habla con {qui}: un libro (+{n} pasiva)",
+   "other": "habla con {qui}: {n} libros (+{n} pasivas)"
+  },
+  "et_a": " y con ",
+  "bateau": "habla con {pnj} → {zone}",
+  "tue": "mata a {nom}",
+  "etendard": "recoge el estandarte",
+  "fais_trial": "haz el Trial",
+  "fais_lab": "haz el Labyrinth",
+  "aide": "ayuda a {nom}",
+  "tue_tout_zone": "mata a todos los monstruos de la zona",
+  "waypoint_peut_etre": "quizá el waypoint está por ahí",
+  "dabord": "primero: {but}",
+  "sortie_la": "la salida está aquí mismo",
+  "sur": "seguro: sigue la flecha",
+  "je_cherche": "avanza un poco, estoy buscando",
+  "cul_de_sac": "callejón sin salida: ve por aquí",
+  "peut_etre_la": "quizá por ahí",
+  "peut_etre": "quizá · {indice}",
+  "oppose_entree": "lejos de la entrada",
+  "directions": [
+   "derecha",
+   "arriba-derecha",
+   "arriba",
+   "arriba-izquierda",
+   "izquierda",
+   "abajo-izquierda",
+   "abajo",
+   "abajo-derecha"
+  ],
+  "porte_la_bas": "la puerta está allí",
+  "porte_a_verifier": "una puerta por aquí: mira su nombre",
+  "cest_ici": "es aquí",
+  "vers_trial": "hacia el trial (libro)",
+  "trial_ici": "el trial debería estar aquí",
+  "vers_boss": "hacia {nom}",
+  "boss_ici": "{nom} debería estar aquí",
+  "coffre_dabord": "primero el cofre: sigue la flecha",
+  "waypoint_la_bas": "el waypoint está allí",
+  "waypoint_la": "el waypoint está aquí mismo",
+  "porte_suivante": "avanza y busca la siguiente puerta",
+  "cherche_waypoint": "busca el waypoint: circulito azul en el mapa",
+  "reglage_coche": "Options > Map: marca «{nom}»",
+  "reglage_gauche": "Options > Map: pon «{nom}» a la izquierda del todo",
+  "reglage_droite": "Options > Map: pon «{nom}» a la derecha del todo",
+  "reglage_taille": "la flecha necesita el juego en 1920×1080",
+  "map_cachee": "no veo el mapa: muéstralo (Tab)",
+  "map_floue": "ya no veo bien el mapa, avanza un poco",
+  "fleche_prete": "Flecha lista: entra en una zona  (F10 = cerrar)",
+  "en_ville": "en la ciudad",
+  "besoins": {
+   "vitesse": {
+    "bouton": "👢 Velocidad",
+    "vendeur": [
+     "Botas normales + Quicksilver Flask + Orb of Augmentation → botas con velocidad",
+     "Botas con velocidad + los mismos objetos → un nivel más (30 % máx.)"
+    ]
+   },
+   "resists": {
+    "bouton": "🛡 Resist.",
+    "vendeur": [
+     "Iron Ring + gema roja → Ruby Ring (fuego)",
+     "Iron Ring + gema azul → Sapphire Ring (hielo)",
+     "Iron Ring + gema verde → Topaz Ring (rayo)",
+     "Anillo o amuleto + Amethyst Flask + Orb of Augmentation → resistencia al caos"
+    ]
+   },
+   "degats": {
+    "bouton": "⚔ Daño",
+    "vendeur": [
+     "Arma normal + Rustic Sash mágico + Blacksmith's Whetstone → 40-49 % de daño físico",
+     "Arma normal + Rustic Sash raro + Blacksmith's Whetstone → 50-64 % de daño físico",
+     "Caster: arma + Chain Belt + Blacksmith's Whetstone → daño de hechizos"
+    ]
+   },
+   "gemmes": {
+    "bouton": "➕ +1 gemas",
+    "vendeur": [
+     "Varita, Rune Dagger, Sceptre o Staff normal + gemas de una misma etiqueta (fuego, hielo, rayo, físico o caos) que sumen 40 % de calidad → arma +1 a esa etiqueta",
+     "(rara vez posible al principio: hacen falta muchas gemas con calidad)"
+    ]
+   },
+   "chasses": {
+    "bouton": "🔗 Huecos",
+    "vendeur": [
+     "Vender un objeto de 6 huecos → 7 Jeweller's Orbs"
+    ]
+   },
+   "flasks": {
+    "bouton": "🧪 Frascos",
+    "vendeur": [
+     "3 frascos de vida (o maná) iguales → 1 del nivel siguiente"
+    ]
+   }
+  },
+  "voir_pnj": "ver a {qui}",
+  "puis_vers": "luego {zone}",
+  "personnage": "👤 {nom} · niv. {niveau}",
+  "perso_sans_nom": "personaje sin nombre",
+  "perso_devine": " · deducido, sin confirmar",
+  "menu_personnage": "Personaje"
+ },
+ "connecteurs": [
+  [
+   "Before ",
+   "Antes del "
+  ],
+  [
+   ", complete ",
+   ", completa "
+  ],
+  [
+   " in the plaza",
+   " en la plaza"
+  ],
+  [
+   ", search in the corners of the map",
+   ", busca en las esquinas del mapa"
+  ],
+  [
+   "Help and talk to ",
+   "Ayuda y habla con "
+  ],
+  [
+   "Find and take ",
+   "Busca y recoge "
+  ],
+  [
+   "Find and kill ",
+   "Busca y mata a "
+  ],
+  [
+   "Find and Kill ",
+   "Busca y mata a "
+  ],
+  [
+   "Find and help ",
+   "Busca y ayuda a "
+  ],
+  [
+   " to next floor",
+   " para el siguiente piso"
+  ],
+  [
+   "Talk to ",
+   "Habla con "
+  ],
+  [
+   "Hand in ",
+   "Entrega "
+  ],
+  [
+   "Poison the ",
+   "Envenena "
+  ],
+  [
+   "Burn the ",
+   "Quema "
+  ],
+  [
+   "Light the ",
+   "Enciende "
+  ],
+  [
+   "Take the ",
+   "Toma el "
+  ],
+  [
+   ", throw in ",
+   ", arroja "
+  ],
+  [
+   ", sail to ",
+   ", navega a "
+  ],
+  [
+   "Sail to ",
+   "navega a "
+  ],
+  [
+   "Set Sail from ",
+   "zarpa de "
+  ],
+  [
+   ", take ",
+   ", recoge "
+  ],
+  [
+   ", kill ",
+   ", mata a "
+  ],
+  [
+   ", get ",
+   ", recoge "
+  ],
+  [
+   ", place ",
+   ", coloca "
+  ],
+  [
+   ", activate ",
+   ", activa "
+  ],
+  [
+   ", use ",
+   ", usa "
+  ],
+  [
+   "Complete ",
+   "Completa "
+  ],
+  [
+   "Activate ",
+   "Activa "
+  ],
+  [
+   "activate ",
+   "activa "
+  ],
+  [
+   "Select ",
+   "Elige "
+  ],
+  [
+   "Break ",
+   "Rompe "
+  ],
+  [
+   "Free ",
+   "Libera a "
+  ],
+  [
+   "Open ",
+   "Abre "
+  ],
+  [
+   "Place ",
+   "Coloca "
+  ],
+  [
+   "Kill ",
+   "Mata a "
+  ],
+  [
+   "kill ",
+   "mata a "
+  ],
+  [
+   "Help ",
+   "Ayuda a "
+  ],
+  [
+   "Find ",
+   "Busca "
+  ],
+  [
+   "Take ",
+   "Toma "
+  ],
+  [
+   "Get ",
+   "Recoge "
+  ],
+  [
+   "take ",
+   "toma "
+  ],
+  [
+   " with ",
+   " con "
+  ]
+ ],
+ "indices": {
+  "At the fork in the road with wagons, go the route with 1 wagon, not 2": "En la bifurcación de los carros, toma el camino con 1 carro (no 2)",
+  "Black splashes of paint on ground points to the right direction to go": "Las manchas de pintura negra en el suelo marcan el camino correcto",
+  "Find and kill the pack of monster on the island {dir|225} for a {generic|Tattoo}": "Mata al grupo de la isla {dir|225} para un Tattoo",
+  "Find the switch hidden behind {generic|Trial of Ascendancy Plaque} to access {generic|Hidden Gem: Quality}": "Interruptor oculto tras la placa del Trial: Hidden Gem: Quality",
+  "First floor exit will be in one of the 3 corners": "1.er piso: la salida está en una de las 3 esquinas",
+  "Follow Bridges": "Sigue los puentes",
+  "Follow Stairs": "Sigue las escaleras",
+  "Follow edges of the zone and cross bridges in the corners": "Sigue los bordes y cruza los puentes de las esquinas",
+  "Follow stairs that are going up": "Sigue las escaleras que suben",
+  "Follow the dead guards by doorways": "Sigue a los guardias muertos junto a las puertas",
+  "Follow the road": "Sigue el camino",
+  "Follow the road until it ends": "Sigue el camino hasta el final",
+  "Follow the road until {waypoint}": "Sigue el camino hasta el waypoint",
+  "Follow the road {dir|225}": "Sigue el camino {dir|225}",
+  "Follow the road, look for the broken {waypoint}": "Sigue el camino y busca el waypoint roto",
+  "Follow the shore": "Sigue la costa",
+  "Follow the water": "Sigue el agua",
+  "Follow the trail in the direction of the torch": "Sigue el rastro en la dirección de la antorcha",
+  "Follow {dir|270} wall": "Sigue la pared {dir|270}",
+  "Go down the ledge next to the road": "Baja el saliente junto al camino",
+  "Go in same direction as {waypoint}": "Ve en la misma dirección que el waypoint",
+  "Go right of the bridge": "Pasa por la derecha del puente",
+  "Go {dir|180} look for the torch touching the road": "Ve {dir|180} y busca la antorcha que toca el camino",
+  "Go {dir|180} until you find the hanged Karui": "Ve {dir|180} hasta los Karui ahorcados",
+  "Go {dir|225} find the plaza": "Ve {dir|225} hasta la plaza",
+  "Go {dir|225} follow the exits keeping {dir|270}": "Ve {dir|225}, sigue las salidas manteniéndote {dir|270}",
+  "Go {dir|270} as much as possible": "Ve {dir|270} todo lo posible",
+  "Go {dir|315} counter-clockwise spiral": "Ve {dir|315}, espiral antihoraria",
+  "Go {dir|45} follow cart tracks": "Ve {dir|45} siguiendo las vías",
+  "Go {dir|45} from {quest_text|Miasmeter}": "Desde el Miasmeter, ve {dir|45}",
+  "Go {dir|45} look for petrified soldiers": "Ve {dir|45} y busca los soldados petrificados",
+  "Go {dir|45} until you find the cliff": "Ve {dir|45} hasta el acantilado",
+  "High chance for {generic|Quicksilver Flask}": "Alta probabilidad de Quicksilver Flask",
+  "If you find a ledge, turn around and go {dir|90}": "Si ves un saliente, da la vuelta y ve {dir|90}",
+  "In the room with a central pit, look {dir|225} or {dir|45} for a side area containing a {generic|Corrupted Unique}": "Sala con foso central: zona anexa {dir|225} o {dir|45} (único corrupto)",
+  "Interact with the switch just before the zig-zagging walls, go to the opposite side to access {generic|Hidden Gem: Facetor's Lens}": "Interruptor antes de las paredes en zigzag, luego al lado opuesto: Facetor's Lens",
+  "Little streams connect the 3 Rhoa nests": "Pequeños arroyos conectan los 3 nidos de Rhoa",
+  "Look around nearby": "Busca cerca",
+  "Look for 2 pillars near {waypoint}, follow the trail": "Busca 2 pilares cerca del waypoint y sigue el rastro",
+  "Look for a book icon": "Busca el icono de libro",
+  "Look for a candle in a narrow corridor": "Busca una vela en un pasillo estrecho",
+  "Look for a sewer grate leading to {arena|Refinery Tunnels}, it is attached to the cart tracks": "Rejilla de alcantarilla hacia Refinery Tunnels, unida a las vías",
+  "Look for barricades": "Busca las barricadas",
+  "Look for map icon, access with nearby switch": "Icono en el mapa, se accede con el interruptor cercano",
+  "Look for the hidden switch halfway to {generic|Trial of Ascendancy Plaque} in the corner opposite the entrance to access {generic|Hidden Gem: Transfigured}": "Interruptor oculto a medio camino de la placa del Trial: Hidden Gem: Transfigured",
+  "Look for the large empty room": "Busca la gran sala vacía",
+  "Look for the long hallway": "Busca el pasillo largo",
+  "Look for the torch touching the road": "Busca la antorcha que toca el camino",
+  "Loop around clockwise": "Da la vuelta en sentido horario",
+  "Loop around clockwise to go {dir|270}": "Rodea en sentido horario para ir {dir|270}",
+  "Loop around counter-clockwise": "Da la vuelta en sentido antihorario",
+  "Put currency needed to buy skill gems in inventory": "Lleva en el inventario las monedas para comprar las gemas",
+  "Remaining floors will have the exit diagonally across from the entrance": "Siguientes pisos: la salida está en diagonal respecto a la entrada",
+  "S shape or L shape leads to exit": "La forma en S o en L lleva a la salida",
+  "Search opposite direction of the encampment entrance": "Busca en dirección opuesta a la entrada del campamento",
+  "Search opposite the entrance": "Busca en el lado opuesto a la entrada",
+  "Search the side of road opposite {waypoint}": "Busca en el lado del camino opuesto al waypoint",
+  "Stairs spawn in one of the corners": "Las escaleras están en una de las esquinas",
+  "Try go {dir|270}, if it's blocked go {dir|45}": "Prueba {dir|270}; si está bloqueado, ve {dir|45}",
+  "Type {generic|/passives} in chat to confirm that you have all 23 passives from quests": "Escribe /passives en el chat: debes tener 23 pasivas de misión",
+  "Type {generic|/passives} in chat to confirm that you have all 24 passives from quests": "Escribe /passives en el chat: debes tener 24 pasivas de misión",
+  "Typically bridges spawn in the opposite diagonal corners": "Los puentes suelen estar en esquinas diagonales opuestas",
+  "Usually form a triangle, but will rarely form a line": "Suelen formar un triángulo, rara vez una línea",
+  "Vendor {generic|Quicksilver Flask} + {generic|Orb of Augmentation} + Movement Speed {generic|Boots}": "Vende Quicksilver + Orb of Augmentation + botas con velocidad",
+  "Vendor {generic|Quicksilver Flask} + {generic|Orb of Augmentation} + Normal {generic|Boots}": "Vende Quicksilver + Orb of Augmentation + botas normales",
+  "{dir|45} corner of area, normally by a house": "Esquina {dir|45} de la zona, a menudo junto a una casa",
+  "{dir|45} or {dir|225}": "{dir|45} o {dir|225}",
+  "{dir|315} or {dir|45}": "{dir|315} o {dir|45}"
+ },
+ "motifs_indices": [
+  [
+   "^Go (\\{dir\\|\\d+\\})$",
+   "Ve \\1"
+  ],
+  [
+   "^Search (\\{dir\\|\\d+\\})$",
+   "Busca \\1"
+  ],
+  [
+   "^Search (\\{dir\\|\\d+\\}) side$",
+   "Busca en el lado \\1"
+  ],
+  [
+   "^Usually (\\{dir\\|\\d+\\})$",
+   "Normalmente \\1"
+  ],
+  [
+   "^Recommended Level: (.+)$",
+   "Nivel recomendado: \\1"
+  ],
+  [
+   "^Farm Level: (.+)$",
+   "Sube hasta el nivel \\1"
+  ]
+ ],
+ "fleches": {
+  "0": "↑ arriba",
+  "45": "↗ arriba-derecha",
+  "90": "→ derecha",
+  "135": "↘ abajo-derecha",
+  "180": "↓ abajo",
+  "225": "↙ abajo-izquierda",
+  "270": "← izquierda",
+  "315": "↖ arriba-izquierda"
+ },
+ "imperatifs": [
+  [
+   "Find and take ",
+   "recoge "
+  ],
+  [
+   "Find and help ",
+   "busca y ayuda a "
+  ],
+  [
+   "Take the ",
+   "toma "
+  ],
+  [
+   "Take ",
+   "recoge "
+  ],
+  [
+   "Get ",
+   "recoge "
+  ],
+  [
+   "Find ",
+   "busca "
+  ],
+  [
+   "➞ ",
+   "ve a "
+  ],
+  [
+   "Burn the ",
+   "quema "
+  ],
+  [
+   "Free ",
+   "libera a "
+  ],
+  [
+   "Activate ",
+   "activa "
+  ],
+  [
+   "Light the ",
+   "enciende "
+  ],
+  [
+   "Break ",
+   "rompe "
+  ],
+  [
+   "Complete ",
+   "completa "
+  ],
+  [
+   "Place ",
+   "coloca "
+  ]
+ ],
+ "consignes": {
+  "1_1_2": "bordea el mar, ve a la derecha",
+  "1_1_2a": "ve por el lado sin acantilado",
+  "1_1_3": "sigue los arroyos",
+  "1_1_4_1": "cruza el puente grande",
+  "1_1_4_0": "zona equivocada: sal y cruza el puente grande",
+  "1_1_5": "un solo camino: avanza",
+  "1_1_6": "un solo camino: avanza",
+  "1_1_7_1": "ve arriba a la derecha; si está bloqueado, vuelve",
+  "1_1_7_2": "ve arriba a la derecha; si está bloqueado, vuelve",
+  "1_1_8": "deja el camino y baja",
+  "1_1_9": "busca el gran esqueleto de ballena",
+  "1_1_11_1": "sigue el agua",
+  "1_1_11_2": "sigue el agua",
+  "1_2_2": "sigue el camino",
+  "1_2_3": "ve abajo a la derecha",
+  "1_2_6_1": "del inicio al waypoint, y sigue recto",
+  "1_2_15": "sigue el camino",
+  "1_2_7": "busca 2 pilares cerca del waypoint y sigue el sendero",
+  "1_2_9": "deja el camino, al lado opuesto del waypoint",
+  "1_2_12": "ve al lado opuesto al campamento",
+  "1_2_11": "sigue el pasillo en forma de S o de L",
+  "1_3_2": "sigue las escaleras",
+  "1_3_5": "ve arriba",
+  "1_3_7": "ve arriba a la izquierda",
+  "2_6_14": "el faro está arriba a la derecha",
+  "1_3_13": "ve arriba a la derecha",
+  "1_3_15": "ve arriba a la izquierda",
+  "1_3_18_1": "busca la escalera en las esquinas",
+  "1_4_4_1": "ve arriba a la derecha, sigue los puentes",
+  "1_5_3": "ve arriba a la derecha",
+  "1_5_4": "da la vuelta como el reloj",
+  "1_5_4b": "da la vuelta al revés del reloj",
+  "1_5_3b": "ve abajo a la izquierda",
+  "2_6_5": "ve arriba",
+  "2_6_8": "sigue el camino",
+  "2_6_9": "sigue el camino",
+  "2_6_10": "sigue el camino hasta el final y ve abajo a la derecha",
+  "2_7_1": "sigue el camino",
+  "2_7_2": "ve arriba a la izquierda",
+  "2_7_3": "sigue el camino",
+  "2_7_5_1": "del inicio al waypoint, y sigue recto",
+  "2_8_2_1": "sigue las manchas negras del suelo",
+  "2_8_2_2": "ve arriba a la derecha",
+  "2_8_9": "sigue a los guardias muertos ante las puertas",
+  "2_8_10": "sigue el camino y ve arriba a la izquierda",
+  "2_8_11": "ve abajo a la izquierda",
+  "2_8_6": "ve abajo",
+  "2_8_5": "ve a la izquierda",
+  "2_9_3": "ve arriba a la izquierda",
+  "2_9_5": "ve arriba a la izquierda",
+  "2_9_8": "ve arriba, a la izquierda o a la derecha",
+  "2_10_2": "ve abajo a la derecha",
+  "2_10_3": "da la vuelta como el reloj"
+ }
+}

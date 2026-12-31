@@ -1,0 +1,11 @@
+{
+ "nom": "English",
+ "motifs": {
+  "level": "\\[INFO Client \\d+\\] : (\\S+) \\((\\w+)\\) is now level (\\d+)",
+  "quest_total": "\\[INFO Client \\d+\\] : (\\d+) Passive Skill Points from quests:",
+  "quest_line": "\\[INFO Client \\d+\\] : \\((\\d+) from (.+)\\)\\s*$",
+  "slain": "\\] : {name} has been slain\\.",
+  "joined": "\\[INFO Client \\d+\\] : (\\S+) has joined the area\\.",
+  "death": "\\[INFO Client \\d+\\] : (\\S+) has been slain\\."
+ }
+}

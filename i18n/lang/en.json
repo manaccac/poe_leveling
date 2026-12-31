@@ -1,0 +1,336 @@
+{
+ "nom": "English",
+ "textes": {
+  "waypoint_vers": "Waypoint → {zone}",
+  "prends_waypoint": "Take the waypoint → {zone}",
+  "waypoint": "waypoint",
+  "quete_de": "“{nom}” to {pnj}",
+  "quete_seule": "“{nom}”",
+  "le_portail": "the portal",
+  "un_portail": "a portal",
+  "labyrinth": "Run the Labyrinth ({difficulte})",
+  "fragment_waypoint_get": "the waypoint",
+  "fragment_logout": "Logout (back to town)",
+  "fragment_trial": "the Trial of Ascendancy",
+  "fragment_crafting": "the crafting recipe",
+  "tous_les_monstres": "all monsters",
+  "rentrer_par_portail": "Open a portal and return to town",
+  "avec_recettes": "{texte}: {recettes}",
+  "suffixe_quicksilver": " (take the Quicksilver Flask)",
+  "recette_courte": "Recipe: {noms}",
+  "court_quicksilver": "Take the Quicksilver Flask",
+  "rendre_quetes": "Hand in quests: {qui}",
+  "titre": "Act {acte}  ·  quest passives {faits}/{total}",
+  "acte": "Act {acte}",
+  "zone_inconnue": "unknown area",
+  "waypoint_a_prendre": "📌 GRAB THE WAYPOINT HERE, you'll be coming back through it",
+  "waypoint_ici": "📌 This area has a waypoint",
+  "xp_pleine": "full XP",
+  "trop_haut": "overleveled, move on",
+  "trop_bas": "underleveled, reduced XP",
+  "niveaux": "You {toi} · area {zone} · {verdict}",
+  "campagne_finie": "Campaign complete 🎉",
+  "a_faire_ici": "TO DO HERE",
+  "passifs": {
+   "one": "★ +{n} passive",
+   "other": "★ +{n} passives"
+  },
+  "en_recompense": "💎 As reward: {gemmes}",
+  "acheter_gemmes": "💎 Buy from {pnj}: {gemmes}",
+  "waypoint_si_pris": "🌀 Waypoint → {zone} (if you have it)",
+  "puis": "then ",
+  "sinon_a_pied": "otherwise on foot: {chemin}",
+  "recompense": "🎁 REWARD (free)",
+  "acheter_chez": "💰 BUY from {pnj}",
+  "ensuite": "NEXT, IN ORDER",
+  "va_a": "Go to {etape}",
+  "dabord_waypoint": "🌀 First waypoint → {zone} (if you have it)",
+  "active_waypoint": "📌 grab its waypoint",
+  "il_me_manque": "I NEED…",
+  "a_l_etabli": "Crafting bench: {recettes}",
+  "rang": "{nom} (rank {rang})",
+  "kitava": "End of act {acte}: Kitava takes 30% off your resistances, get ready.",
+  "choisi_a_la_main": " (picked by hand)",
+  "mes_liens": "MY LINKS · {etape}{suffixe}",
+  "prochaines_gemmes": "NEXT GEMS",
+  "maintenant": "NOW",
+  "acheter_a": "Buy from {pnj}",
+  "recompense_gratuite": "Free reward",
+  "apres_quete": "after “{nom}”",
+  "a_poser": "usable at lvl {niveau}",
+  "niveau_court": "lvl {niveau}",
+  "gemme_niveau": "{nom} (lvl {niveau})",
+  "gemme_acte": "act {acte} · {source}",
+  "quete": "quest",
+  "drop_echange": "drop / trade",
+  "gemmes": "Gems",
+  "chrono": "⏱ Act {acte}  {temps}",
+  "chrono_record": "  (best {temps})",
+  "chrono_total": "{texte}   total {temps}",
+  "chrono_attente": "⏱ starts when you create a character",
+  "passifs_manquants": "⚠ Missing passives (last /passives): {quetes}",
+  "journal_non_lu": "⚠ Game messages unknown in this language: level and passives are not read",
+  "build_pob": "PoB build",
+  "import_pob": "PoB import",
+  "build_illisible": "Unreadable build: {erreur}",
+  "mes_temps": "My act times",
+  "colonne_acte": "Act",
+  "record": "Best",
+  "menu_aller_acte": "Jump to act",
+  "menu_premier_perso": "League starter (Trials, extras)",
+  "menu_partage": "Share my runs (anonymous)",
+  "partage_accueil": "Do you want to share your runs with other players?\n\nYES: the arrow sends the layout of the areas you cross, your path, doors and bosses, and receives other players'. It gets more accurate, including on maps you never played.\n\nNO: it only learns from your own runs, on your PC.\n\nNo screenshot and no account or character name is ever sent. You can change your mind any time in the ☰ menu.",
+  "partage_explication": "The arrow sends the server the layout of the areas you cross and your path, and receives other players'. No account or character name, no screenshot. Turn on?",
+  "menu_library": "Go through the Library (gems)",
+  "menu_tuer_trois": "Kill all three (+1 passive)",
+  "menu_aider": "Help {nom}",
+  "menu_bandits": "Bandits (act 2)",
+  "menu_presse_papiers": "From clipboard (code, pobb.in, pastebin)",
+  "menu_fichier": "From an .xml file…",
+  "menu_retirer": "Remove build",
+  "menu_importer": "Import a PoB",
+  "menu_auto": "Automatic",
+  "menu_etape_gemmes": "Gem stage",
+  "menu_liens": "Show my links",
+  "menu_nouveau": "New character (start over)",
+  "menu_langue": "Interface language",
+  "menu_langue_jeu": "Game language",
+  "journal_inconnu": "{nom} (level and passives not read)",
+  "sors_vers": "exit to {zone}",
+  "waypoint_pour": "waypoint to {zone}",
+  "rentre_en_ville": "return to town",
+  "tp_ou_deco": "TP or logout",
+  "livres_de": {
+   "one": "book ({qui})",
+   "other": "books ({qui})"
+  },
+  "parle_livres": {
+   "one": "talk to {qui}: one book (+{n} passive)",
+   "other": "talk to {qui}: {n} books (+{n} passives)"
+  },
+  "et_a": " and ",
+  "bateau": "talk to {pnj} → {zone}",
+  "tue": "kill {nom}",
+  "etendard": "take the banner",
+  "fais_trial": "do the Trial",
+  "fais_lab": "do the Labyrinth",
+  "aide": "help {nom}",
+  "tue_tout_zone": "kill every monster in the area",
+  "waypoint_peut_etre": "the waypoint may be this way",
+  "dabord": "first: {but}",
+  "sortie_la": "the exit is right here",
+  "sur": "sure: follow the arrow",
+  "je_cherche": "keep moving, still searching",
+  "cul_de_sac": "dead end there: go this way",
+  "peut_etre_la": "maybe this way",
+  "peut_etre": "maybe · {indice}",
+  "oppose_entree": "away from the entrance",
+  "directions": [
+   "right",
+   "up-right",
+   "up",
+   "up-left",
+   "left",
+   "down-left",
+   "down",
+   "down-right"
+  ],
+  "porte_la_bas": "the door is over there",
+  "porte_a_verifier": "a door this way: check its name",
+  "cest_ici": "it's here",
+  "vers_trial": "towards the trial (book)",
+  "trial_ici": "the trial should be here",
+  "vers_boss": "towards {nom}",
+  "boss_ici": "{nom} should be here",
+  "coffre_dabord": "chest first: follow the arrow",
+  "waypoint_la_bas": "the waypoint is over there",
+  "waypoint_la": "the waypoint is right here",
+  "porte_suivante": "move on and find the next door",
+  "cherche_waypoint": "find the waypoint: small blue circle on the map",
+  "reglage_coche": "Options > Map: tick \"{nom}\"",
+  "reglage_gauche": "Options > Map: set \"{nom}\" fully left",
+  "reglage_droite": "Options > Map: set \"{nom}\" fully right",
+  "reglage_taille": "the arrow needs the game at 1920×1080",
+  "map_cachee": "I can't see the map: show it (Tab)",
+  "map_floue": "I lost the map, move a bit",
+  "fleche_prete": "Arrow ready: enter an area  (F10 = close)",
+  "en_ville": "in town",
+  "besoins": {
+   "vitesse": {
+    "bouton": "👢 Speed",
+    "vendeur": [
+     "Normal boots + Quicksilver Flask + Orb of Augmentation → movement speed boots",
+     "Speed boots + the same items → one tier higher (30% max)"
+    ]
+   },
+   "resists": {
+    "bouton": "🛡 Resists",
+    "vendeur": [
+     "Iron Ring + red gem → Ruby Ring (fire)",
+     "Iron Ring + blue gem → Sapphire Ring (cold)",
+     "Iron Ring + green gem → Topaz Ring (lightning)",
+     "Ring or amulet + Amethyst Flask + Orb of Augmentation → chaos resistance"
+    ]
+   },
+   "degats": {
+    "bouton": "⚔ Damage",
+    "vendeur": [
+     "Normal weapon + magic Rustic Sash + Blacksmith's Whetstone → 40-49% physical damage",
+     "Normal weapon + rare Rustic Sash + Blacksmith's Whetstone → 50-64% physical damage",
+     "Caster: weapon + Chain Belt + Blacksmith's Whetstone → spell damage"
+    ]
+   },
+   "gemmes": {
+    "bouton": "➕ +1 gems",
+    "vendeur": [
+     "Normal wand, Rune Dagger, Sceptre or Staff + gems of one tag (fire, cold, lightning, physical or chaos) totalling 40% quality → +1 weapon for that tag",
+     "(rarely doable early: you need many quality gems)"
+    ]
+   },
+   "chasses": {
+    "bouton": "🔗 Sockets",
+    "vendeur": [
+     "Sell a 6-socket item → 7 Jeweller's Orbs"
+    ]
+   },
+   "flasks": {
+    "bouton": "🧪 Flasks",
+    "vendeur": [
+     "3 identical life (or mana) flasks → 1 of the next tier"
+    ]
+   }
+  },
+  "voir_pnj": "see {qui}",
+  "puis_vers": "then {zone}",
+  "personnage": "👤 {nom} · lvl {niveau}",
+  "perso_sans_nom": "unnamed character",
+  "perso_devine": " · guessed, not confirmed",
+  "menu_personnage": "Character"
+ },
+ "connecteurs": [],
+ "indices": {},
+ "motifs_indices": [],
+ "fleches": {
+  "0": "↑ up",
+  "45": "↗ up-right",
+  "90": "→ right",
+  "135": "↘ down-right",
+  "180": "↓ down",
+  "225": "↙ down-left",
+  "270": "← left",
+  "315": "↖ up-left"
+ },
+ "imperatifs": [
+  [
+   "Find and take ",
+   "take "
+  ],
+  [
+   "Find and help ",
+   "find and help "
+  ],
+  [
+   "Take the ",
+   "take the "
+  ],
+  [
+   "Take ",
+   "take "
+  ],
+  [
+   "Get ",
+   "get "
+  ],
+  [
+   "Find ",
+   "find "
+  ],
+  [
+   "➞ ",
+   "go to "
+  ],
+  [
+   "Burn the ",
+   "burn the "
+  ],
+  [
+   "Free ",
+   "free "
+  ],
+  [
+   "Activate ",
+   "activate "
+  ],
+  [
+   "Light the ",
+   "light the "
+  ],
+  [
+   "Break ",
+   "break "
+  ],
+  [
+   "Complete ",
+   "complete "
+  ],
+  [
+   "Place ",
+   "place "
+  ]
+ ],
+ "consignes": {
+  "1_1_2": "follow the shore, head right",
+  "1_1_2a": "go to the side without cliffs",
+  "1_1_3": "follow the little streams",
+  "1_1_4_1": "cross the big bridge",
+  "1_1_4_0": "wrong area: go back and cross the big bridge",
+  "1_1_5": "only one path: go on",
+  "1_1_6": "only one path: go on",
+  "1_1_7_1": "head up-right; if blocked, turn back",
+  "1_1_7_2": "head up-right; if blocked, turn back",
+  "1_1_8": "leave the road and go down",
+  "1_1_9": "look for the big whale skeleton",
+  "1_1_11_1": "follow the water",
+  "1_1_11_2": "follow the water",
+  "1_2_2": "follow the road",
+  "1_2_3": "head down-right",
+  "1_2_6_1": "from the start to the waypoint, then straight on",
+  "1_2_15": "follow the road",
+  "1_2_7": "find 2 pillars near the waypoint, then follow the trail",
+  "1_2_9": "leave the road, away from the waypoint",
+  "1_2_12": "go opposite the camp",
+  "1_2_11": "follow the S or L shaped corridor",
+  "1_3_2": "follow the stairs",
+  "1_3_5": "head up",
+  "1_3_7": "head up-left",
+  "2_6_14": "the lighthouse is up-right",
+  "1_3_13": "head up-right",
+  "1_3_15": "head up-left",
+  "1_3_18_1": "look for the stairs in the corners",
+  "1_4_4_1": "head up-right, follow the bridges",
+  "1_5_3": "head up-right",
+  "1_5_4": "loop around clockwise",
+  "1_5_4b": "loop around counter-clockwise",
+  "1_5_3b": "head down-left",
+  "2_6_5": "head up",
+  "2_6_8": "follow the road",
+  "2_6_9": "follow the road",
+  "2_6_10": "follow the road to its end, then down-right",
+  "2_7_1": "follow the road",
+  "2_7_2": "head up-left",
+  "2_7_3": "follow the road",
+  "2_7_5_1": "from the start to the waypoint, then straight on",
+  "2_8_2_1": "follow the black splashes on the ground",
+  "2_8_2_2": "head up-right",
+  "2_8_9": "follow the dead guards by the doors",
+  "2_8_10": "follow the road, then head up-left",
+  "2_8_11": "head down-left",
+  "2_8_6": "head down",
+  "2_8_5": "head left",
+  "2_9_3": "head up-left",
+  "2_9_5": "head up-left",
+  "2_9_8": "head up, left or right",
+  "2_10_2": "head down-right",
+  "2_10_3": "loop around clockwise"
+ }
+}

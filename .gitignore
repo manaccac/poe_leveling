@@ -1,0 +1,15 @@
+__pycache__/
+build/
+dist/
+*.log
+# tes parties et réglages : jamais publiés
+fleche/atlas/
+fleche/atlas_partage/
+fleche/films/
+fleche/captures/
+fleche/partage*.json
+fleche/quete_etat.json
+fleche/reglages.json
+fleche/abimees.json
+hud/state.json
+hud/*.xml

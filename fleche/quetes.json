@@ -1,0 +1,1863 @@
+[
+{
+"zone": "1_1_1",
+"faire": [
+{
+"type": "tue",
+"nom": "Hillock"
+}
+],
+"mode": "sortie",
+"vers": "1_1_town"
+},
+{
+"zone": "1_1_town",
+"faire": [],
+"mode": "sortie",
+"vers": "1_1_2"
+},
+{
+"zone": "1_1_2",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "1_1_3"
+},
+{
+"zone": "1_1_3",
+"faire": [
+{
+"type": "etape",
+"source": "Find 3x{quest_text|Glyph}"
+}
+],
+"mode": "sortie",
+"vers": "1_1_4_1"
+},
+{
+"zone": "1_1_4_1",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_1_2"
+},
+{
+"zone": "1_1_2",
+"faire": [],
+"mode": "sortie",
+"vers": "1_1_2a"
+},
+{
+"zone": "1_1_2a",
+"faire": [
+{
+"type": "tue",
+"nom": "Hailrake"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_1_4_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_1_4_0"
+},
+{
+"zone": "1_1_4_0",
+"faire": [
+{
+"type": "tue",
+"nom": "The Dweller of the Deep"
+}
+],
+"mode": "sortie",
+"vers": "1_1_4_1"
+},
+{
+"zone": "1_1_4_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_1_5"
+},
+{
+"zone": "1_1_5",
+"faire": [],
+"mode": "sortie",
+"vers": "1_1_6"
+},
+{
+"zone": "1_1_6",
+"faire": [],
+"mode": "sortie",
+"vers": "1_1_7_1"
+},
+{
+"zone": "1_1_7_1",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_1_town"
+},
+{
+"livres": [
+"Tarkleigh"
+],
+"zone": "1_1_town",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_1_7_1"
+},
+{
+"zone": "1_1_7_1",
+"faire": [
+{
+"type": "fais_trial"
+}
+],
+"mode": "sortie",
+"vers": "1_1_7_2"
+},
+{
+"zone": "1_1_7_2",
+"faire": [
+{
+"type": "etape",
+"source": "Find {generic|Chemist's Strongbox}"
+},
+{
+"type": "tue",
+"nom": "Brutus"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_1_8",
+"faire": [],
+"mode": "sortie",
+"vers": "1_1_9"
+},
+{
+"zone": "1_1_9",
+"faire": [
+{
+"type": "tue",
+"nom": "Captain Fairgraves"
+}
+],
+"mode": "sortie",
+"vers": "1_1_11_1"
+},
+{
+"zone": "1_1_11_1",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_1_town"
+},
+{
+"livres": [
+"Bestel"
+],
+"zone": "1_1_town",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_1_11_1"
+},
+{
+"zone": "1_1_11_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_1_11_2"
+},
+{
+"zone": "1_1_11_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Merveil"
+}
+],
+"mode": "sortie",
+"vers": "1_2_1"
+},
+{
+"zone": "1_2_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_town"
+},
+{
+"zone": "1_2_town",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_2"
+},
+{
+"zone": "1_2_2",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_3"
+},
+{
+"zone": "1_2_3",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "1_2_6_1"
+},
+{
+"zone": "1_2_6_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_6_2"
+},
+{
+"zone": "1_2_6_2",
+"faire": [
+{
+"type": "fais_trial"
+},
+{
+"type": "tue",
+"nom": "Fidelitas"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_2_3",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_15"
+},
+{
+"zone": "1_2_15",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_5_1"
+},
+{
+"zone": "1_2_5_1",
+"faire": [
+{
+"type": "fais_trial"
+}
+],
+"mode": "sortie",
+"vers": "1_2_5_2"
+},
+{
+"livres": [
+"Yeena"
+],
+"zone": "1_2_5_2",
+"faire": [
+{
+"type": "etape",
+"source": "Find {quest_text|Altar}, take {quest_text|Golden Hand}"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_2_7",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "1_2_9"
+},
+{
+"zone": "1_2_9",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+},
+{
+"type": "tue",
+"nom": "Alira Darktongue"
+},
+{
+"type": "tue",
+"nom": "Captain Arteri"
+},
+{
+"type": "etape",
+"source": "Take {quest_text|Thaumetic Emblem}, activate {quest_text|Thaumetic Seal}"
+}
+],
+"mode": "sortie",
+"vers": "1_2_10"
+},
+{
+"zone": "1_2_10",
+"faire": [
+{
+"type": "tue",
+"nom": "The Weaver"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_2_3",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_4"
+},
+{
+"zone": "1_2_4",
+"faire": [
+{
+"type": "tue",
+"nom": "Kraityn"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_2_7",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_12"
+},
+{
+"livres": [
+"Eramir"
+],
+"zone": "1_2_12",
+"faire": [
+{
+"type": "tue",
+"nom": "Oak"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"livres": [
+"Bestel"
+],
+"zone": "1_1_town",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_2_12"
+},
+{
+"zone": "1_2_12",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_11"
+},
+{
+"zone": "1_2_11",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_8"
+},
+{
+"zone": "1_2_8",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_14_2"
+},
+{
+"zone": "1_2_14_2",
+"faire": [],
+"mode": "sortie",
+"vers": "1_2_14_3"
+},
+{
+"zone": "1_2_14_3",
+"faire": [
+{
+"type": "tue",
+"nom": "Vaal Oversoul"
+}
+],
+"mode": "sortie",
+"vers": "1_3_1"
+},
+{
+"zone": "1_3_1",
+"faire": [
+{
+"type": "aide",
+"nom": "Clarissa"
+}
+],
+"mode": "sortie",
+"vers": "1_3_town"
+},
+{
+"zone": "1_3_town",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_2"
+},
+{
+"zone": "1_3_2",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_3_1"
+},
+{
+"zone": "1_3_3_1",
+"faire": [
+{
+"type": "fais_trial"
+},
+{
+"type": "tue",
+"nom": "Piety"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_3_2",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_10_1"
+},
+{
+"zone": "1_3_10_1",
+"faire": [
+{
+"type": "etape",
+"source": "Find 1x{quest_text|Platinum Bust}"
+},
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+},
+{
+"type": "etape",
+"source": "Find 2x{quest_text|Platinum Bust}"
+}
+],
+"mode": "sortie",
+"vers": "1_3_5"
+},
+{
+"zone": "1_3_5",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "1_3_6"
+},
+{
+"livres": [
+"Hargan"
+],
+"zone": "1_3_6",
+"faire": [
+{
+"type": "fais_trial"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_3_5",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_7"
+},
+{
+"zone": "1_3_7",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+},
+{
+"type": "etape",
+"source": "Find and take {quest_text|Ribbon Spool}"
+}
+],
+"mode": "sortie",
+"vers": "1_3_8_1"
+},
+{
+"zone": "1_3_8_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_8_2"
+},
+{
+"zone": "1_3_8_2",
+"faire": [
+{
+"type": "etape",
+"source": "➞ {arena|Eternal Laboratory}, get {crafting}"
+}
+],
+"mode": "waypoint",
+"vers": "1_3_7"
+},
+{
+"zone": "1_3_7",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_9"
+},
+{
+"zone": "1_3_9",
+"faire": [
+{
+"type": "etape",
+"source": "Find and take {quest_text|Thaumetic Sulphite}"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_3_8_2",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_3_10_1"
+},
+{
+"zone": "1_3_10_1",
+"faire": [
+{
+"type": "etape",
+"source": "Burn the {quest_text|Undying Blockage}"
+}
+],
+"mode": "sortie",
+"vers": "1_3_13"
+},
+{
+"zone": "1_3_13",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+},
+{
+"type": "tue",
+"nom": "General Gravicius"
+}
+],
+"mode": "sortie",
+"vers": "1_3_14_1"
+},
+{
+"zone": "1_3_14_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_14_2"
+},
+{
+"livres": [
+"Grigor"
+],
+"zone": "1_3_14_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Piety"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_3_13",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_15"
+},
+{
+"zone": "1_3_15",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+},
+{
+"type": "fais_trial"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_3_15",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_17_1"
+},
+{
+"zone": "1_3_17_1",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "1_3_17_2"
+},
+{
+"zone": "1_3_17_2",
+"faire": [
+{
+"type": "etape",
+"source": "Find 4x{quest_text|Golden Page}"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_3_17_1",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_3_15"
+},
+{
+"zone": "1_3_15",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_18_1"
+},
+{
+"zone": "1_3_18_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_3_18_2"
+},
+{
+"zone": "1_3_18_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Dominus"
+}
+],
+"mode": "sortie",
+"vers": "1_4_1"
+},
+{
+"zone": "1_4_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_4_town"
+},
+{
+"zone": "1_4_town",
+"faire": [],
+"mode": "sortie",
+"vers": "1_4_2"
+},
+{
+"zone": "1_4_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Voll"
+},
+{
+"type": "etendard"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_4_3_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_4_3_2"
+},
+{
+"zone": "1_4_3_2",
+"faire": [
+{
+"type": "etape",
+"source": "Free {quest_text|Deshret}"
+}
+],
+"mode": "sortie",
+"vers": "1_4_3_3"
+},
+{
+"zone": "1_4_3_3",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_4_town"
+},
+{
+"livres": [
+"Tasuni"
+],
+"zone": "1_4_town",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_3_town"
+},
+{
+"zone": "1_3_town",
+"faire": [],
+"mode": "sortie",
+"vers": "Labyrinth_Airlock"
+},
+{
+"zone": "Labyrinth_Airlock",
+"faire": [
+{
+"type": "fais_lab"
+}
+],
+"mode": "waypoint",
+"vers": "1_4_3_3"
+},
+{
+"zone": "1_4_3_3",
+"faire": [],
+"mode": "sortie",
+"vers": "1_4_5_1"
+},
+{
+"zone": "1_4_5_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_4_5_2"
+},
+{
+"zone": "1_4_5_2",
+"faire": [],
+"mode": "waypoint",
+"vers": "1_4_3_3"
+},
+{
+"zone": "1_4_3_3",
+"faire": [],
+"mode": "sortie",
+"vers": "1_4_4_1"
+},
+{
+"zone": "1_4_4_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_4_4_3"
+},
+{
+"zone": "1_4_4_3",
+"faire": [
+{
+"type": "tue",
+"nom": "King Kaom"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_4_5_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Daresso"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_4_3_3",
+"faire": [],
+"mode": "sortie",
+"vers": "1_4_6_1"
+},
+{
+"zone": "1_4_6_1",
+"faire": [],
+"mode": "sortie",
+"vers": "1_4_6_2"
+},
+{
+"zone": "1_4_6_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Piety"
+}
+],
+"mode": "sortie",
+"vers": "1_4_6_3"
+},
+{
+"zone": "1_4_6_3",
+"faire": [
+{
+"type": "tue",
+"nom": "Doedre Darktongue"
+},
+{
+"type": "tue",
+"nom": "Maligaro"
+},
+{
+"type": "tue",
+"nom": "Shavronne of Umbra"
+},
+{
+"type": "tue",
+"nom": "Malachai"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_4_7",
+"faire": [
+{
+"type": "etape",
+"source": "Activate {quest_text|The Resonator}, use {quest_text|Oriath Portal}"
+}
+],
+"mode": "sortie",
+"vers": "1_5_1"
+},
+{
+"zone": "1_5_1",
+"faire": [
+{
+"type": "tue",
+"nom": "Overseer Krow"
+}
+],
+"mode": "sortie",
+"vers": "1_5_town"
+},
+{
+"zone": "1_5_town",
+"faire": [],
+"mode": "sortie",
+"vers": "1_5_2"
+},
+{
+"zone": "1_5_2",
+"faire": [
+{
+"type": "etape",
+"source": "Find and take {quest_text|Miasmeter}"
+},
+{
+"type": "tue",
+"nom": "Justicar Casticus"
+}
+],
+"mode": "sortie",
+"vers": "1_5_3"
+},
+{
+"zone": "1_5_3",
+"faire": [],
+"mode": "sortie",
+"vers": "1_5_4"
+},
+{
+"zone": "1_5_4",
+"faire": [],
+"mode": "sortie",
+"vers": "1_5_5"
+},
+{
+"livres": [
+"Vilenta"
+],
+"zone": "1_5_5",
+"faire": [
+{
+"type": "tue",
+"nom": "High Templar Avarius"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_5_5",
+"faire": [],
+"mode": "sortie",
+"vers": "1_5_4b"
+},
+{
+"zone": "1_5_4b",
+"faire": [],
+"mode": "sortie",
+"vers": "1_5_3b"
+},
+{
+"zone": "1_5_3b",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "1_5_6"
+},
+{
+"zone": "1_5_6",
+"faire": [
+{
+"type": "etape",
+"source": "Find and take {quest_text|Sign of Purity}"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_5_3b",
+"faire": [],
+"mode": "sortie",
+"vers": "1_5_7"
+},
+{
+"livres": [
+"Lani"
+],
+"zone": "1_5_7",
+"faire": [
+{
+"type": "etape",
+"source": "Find 3x{quest_text|Kitava's Torment}, search in the corners of the map"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "1_5_3b",
+"faire": [],
+"mode": "sortie",
+"vers": "1_5_8"
+},
+{
+"zone": "1_5_8",
+"faire": [
+{
+"type": "tue",
+"nom": "Kitava"
+}
+],
+"mode": "sortie",
+"vers": "2_6_town"
+},
+{
+"zone": "2_6_town",
+"faire": [],
+"mode": "sortie",
+"vers": "2_6_1"
+},
+{
+"zone": "2_6_1",
+"faire": [
+{
+"type": "tue",
+"nom": "Everything"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_6_2",
+"faire": [],
+"mode": "sortie",
+"vers": "2_6_4"
+},
+{
+"zone": "2_6_4",
+"faire": [
+{
+"type": "tue",
+"nom": "The Dishonoured Queen"
+}
+],
+"mode": "sortie",
+"vers": "2_6_5"
+},
+{
+"zone": "2_6_5",
+"faire": [
+{
+"type": "tue",
+"nom": "Tukohama"
+}
+],
+"mode": "sortie",
+"vers": "2_6_6"
+},
+{
+"zone": "2_6_6",
+"faire": [],
+"mode": "sortie",
+"vers": "2_6_7_1"
+},
+{
+"zone": "2_6_7_1",
+"faire": [
+{
+"type": "fais_trial"
+}
+],
+"mode": "sortie",
+"vers": "2_6_7_2"
+},
+{
+"zone": "2_6_7_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Shavronne"
+},
+{
+"type": "etape",
+"source": "➞ {arena|The Warden's Chambers}"
+}
+],
+"mode": "sortie",
+"vers": "2_6_8"
+},
+{
+"livres": [
+"Bestel"
+],
+"zone": "2_6_8",
+"faire": [
+{
+"type": "tue",
+"nom": "Abberath"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_6_8",
+"faire": [],
+"mode": "sortie",
+"vers": "2_6_9"
+},
+{
+"zone": "2_6_9",
+"faire": [],
+"mode": "sortie",
+"vers": "2_6_10"
+},
+{
+"zone": "2_6_10",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "2_6_11"
+},
+{
+"livres": [
+"Tarkleigh",
+"Tarkleigh"
+],
+"zone": "2_6_11",
+"faire": [
+{
+"type": "tue",
+"nom": "Ryslatha"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_6_10",
+"faire": [],
+"mode": "sortie",
+"vers": "2_6_12"
+},
+{
+"zone": "2_6_12",
+"faire": [],
+"mode": "sortie",
+"vers": "2_6_13"
+},
+{
+"zone": "2_6_13",
+"faire": [
+{
+"type": "etape",
+"source": "Take {quest_text|The Black Flag}"
+}
+],
+"mode": "sortie",
+"vers": "2_6_14"
+},
+{
+"zone": "2_6_14",
+"faire": [
+{
+"type": "etape",
+"source": "Complete {quest_text|Pillar Push}"
+},
+{
+"type": "etape",
+"source": "Light the {quest_text|Beacon}, throw in {quest_text|The Black Flag}"
+}
+],
+"mode": "sortie",
+"vers": "2_6_15"
+},
+{
+"zone": "2_6_15",
+"faire": [
+{
+"type": "tue",
+"nom": "Tsoagoth"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_7_town",
+"faire": [],
+"mode": "sortie",
+"vers": "2_7_1"
+},
+{
+"zone": "2_7_1",
+"faire": [
+{
+"type": "etape",
+"source": "Find and take {quest_text|Silver Locket}"
+}
+],
+"mode": "sortie",
+"vers": "2_7_2"
+},
+{
+"zone": "2_7_2",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "2_7_3"
+},
+{
+"zone": "2_7_3",
+"faire": [],
+"mode": "sortie",
+"vers": "2_7_4"
+},
+{
+"zone": "2_7_4",
+"faire": [
+{
+"type": "fais_trial"
+},
+{
+"type": "etape",
+"source": "Find {generic|Sarcophagus} to next floor"
+},
+{
+"type": "etape",
+"source": "Find and take {quest_text|Maligaro's Map}"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_7_2",
+"faire": [],
+"mode": "sortie",
+"vers": "2_7_5_1"
+},
+{
+"zone": "2_7_5_1",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+},
+{
+"type": "etape",
+"source": "Activate {quest_text|Map Device} with {quest_text|Maligaro's Map}"
+}
+],
+"mode": "sortie",
+"vers": "2_7_5_map"
+},
+{
+"zone": "2_7_5_map",
+"faire": [
+{
+"type": "tue",
+"nom": "Maligaro"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_7_5_1",
+"faire": [],
+"mode": "sortie",
+"vers": "2_7_5_2"
+},
+{
+"zone": "2_7_5_2",
+"faire": [
+{
+"type": "fais_trial"
+}
+],
+"mode": "sortie",
+"vers": "2_7_6"
+},
+{
+"zone": "2_7_6",
+"faire": [],
+"mode": "sortie",
+"vers": "2_7_7"
+},
+{
+"zone": "2_7_7",
+"faire": [
+{
+"type": "tue",
+"nom": "Greust"
+}
+],
+"mode": "sortie",
+"vers": "2_7_8"
+},
+{
+"zone": "2_7_8",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "2_7_10"
+},
+{
+"zone": "2_7_10",
+"faire": [
+{
+"type": "etape",
+"source": "Find and take {quest_text|Kishara's Star}"
+}
+],
+"mode": "sortie",
+"vers": "2_7_11"
+},
+{
+"zone": "2_7_11",
+"faire": [
+{
+"type": "etape",
+"source": "Find {waypoint_get}"
+}
+],
+"mode": "waypoint",
+"vers": "2_7_8"
+},
+{
+"zone": "2_7_8",
+"faire": [],
+"mode": "sortie",
+"vers": "2_7_9"
+},
+{
+"livres": [
+"Eramir",
+"Eramir",
+"Weylam Roth"
+],
+"zone": "2_7_9",
+"faire": [
+{
+"type": "etape",
+"source": "Find and take 7x{quest_text|Firefly}"
+},
+{
+"type": "tue",
+"nom": "Gruthkul"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "Labyrinth_Airlock",
+"faire": [
+{
+"type": "fais_lab"
+}
+],
+"mode": "waypoint",
+"vers": "2_7_11"
+},
+{
+"zone": "2_7_11",
+"faire": [],
+"mode": "sortie",
+"vers": "2_7_12_1"
+},
+{
+"zone": "2_7_12_1",
+"faire": [],
+"mode": "sortie",
+"vers": "2_7_12_2"
+},
+{
+"zone": "2_7_12_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Arakaali"
+}
+],
+"mode": "sortie",
+"vers": "2_8_1"
+},
+{
+"zone": "2_8_1",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_town"
+},
+{
+"zone": "2_8_town",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_2_1"
+},
+{
+"zone": "2_8_2_1",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_2_2"
+},
+{
+"zone": "2_8_2_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Doedre"
+},
+{
+"type": "etape",
+"source": "➞ {arena|Sewer Outlet}"
+}
+],
+"mode": "sortie",
+"vers": "2_8_8"
+},
+{
+"zone": "2_8_8",
+"faire": [
+{
+"type": "etape",
+"source": "Find and take {quest_text|Ankh of Eternity}"
+},
+{
+"type": "etape",
+"source": "➞ {arena|Resurrection Site}"
+}
+],
+"mode": "sortie",
+"vers": "2_8_9"
+},
+{
+"zone": "2_8_9",
+"faire": [
+{
+"type": "tue",
+"nom": "Gemling Legionnaires"
+}
+],
+"mode": "sortie",
+"vers": "2_8_10"
+},
+{
+"zone": "2_8_10",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_12_1"
+},
+{
+"zone": "2_8_12_1",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "2_8_12_2"
+},
+{
+"livres": [
+"Maramoa",
+"Clarissa"
+],
+"zone": "2_8_12_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Dawn"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_8_12_1",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_11"
+},
+{
+"zone": "2_8_11",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_13"
+},
+{
+"zone": "2_8_13",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_6"
+},
+{
+"zone": "2_8_6",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "2_8_7_1_"
+},
+{
+"zone": "2_8_7_1_",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_7_2"
+},
+{
+"zone": "2_8_7_2",
+"faire": [
+{
+"type": "tue",
+"nom": "Dusk"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_8_6",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_13"
+},
+{
+"zone": "2_8_13",
+"faire": [
+{
+"type": "etape",
+"source": "➞ {arena|The Sky Shrine}, activate {generic|Statue of the Sisters}"
+},
+{
+"type": "tue",
+"nom": "Lunaris"
+}
+],
+"mode": "sortie",
+"vers": "2_9_1"
+},
+{
+"zone": "2_9_1",
+"faire": [],
+"mode": "sortie",
+"vers": "2_9_town"
+},
+{
+"zone": "2_9_town",
+"faire": [],
+"mode": "waypoint",
+"vers": "2_8_6"
+},
+{
+"zone": "2_8_6",
+"faire": [],
+"mode": "sortie",
+"vers": "2_8_5"
+},
+{
+"zone": "2_8_5",
+"faire": [
+{
+"type": "fais_trial"
+}
+],
+"mode": "sortie",
+"vers": "2_8_4"
+},
+{
+"livres": [
+"Hargan"
+],
+"zone": "2_8_4",
+"faire": [
+{
+"type": "tue",
+"nom": "Yugul"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_9_town",
+"faire": [],
+"mode": "sortie",
+"vers": "2_9_2"
+},
+{
+"zone": "2_9_2",
+"faire": [],
+"mode": "sortie",
+"vers": "2_9_3"
+},
+{
+"zone": "2_9_3",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+},
+{
+"type": "etape",
+"source": "Find and take {quest_text|The Storm Blade}"
+}
+],
+"mode": "sortie",
+"vers": "2_9_5"
+},
+{
+"zone": "2_9_5",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "2_9_6"
+},
+{
+"zone": "2_9_6",
+"faire": [
+{
+"type": "tue",
+"nom": "The Basilisk"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_9_3",
+"faire": [],
+"mode": "sortie",
+"vers": "2_9_4"
+},
+{
+"livres": [
+"Irasha"
+],
+"zone": "2_9_4",
+"faire": [
+{
+"type": "tue",
+"nom": "Shakari"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_9_5",
+"faire": [],
+"mode": "sortie",
+"vers": "2_9_7"
+},
+{
+"zone": "2_9_7",
+"faire": [
+{
+"type": "fais_trial"
+}
+],
+"mode": "sortie",
+"vers": "2_9_8"
+},
+{
+"livres": [
+"Irasha"
+],
+"zone": "2_9_8",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+},
+{
+"type": "tue",
+"nom": "Garukhan"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_9_8",
+"faire": [],
+"mode": "sortie",
+"vers": "2_9_9"
+},
+{
+"zone": "2_9_9",
+"faire": [
+{
+"type": "tue",
+"nom": "General Adus"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_9_8",
+"faire": [],
+"mode": "sortie",
+"vers": "2_9_10_1"
+},
+{
+"zone": "2_9_10_1",
+"faire": [],
+"mode": "sortie",
+"vers": "2_9_10_2"
+},
+{
+"zone": "2_9_10_2",
+"faire": [
+{
+"type": "etape",
+"source": "➞ {arena|The Black Core}"
+},
+{
+"type": "tue",
+"nom": "Doedre"
+},
+{
+"type": "tue",
+"nom": "Maligaro"
+},
+{
+"type": "tue",
+"nom": "Shavronne"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_10_town",
+"faire": [],
+"mode": "sortie",
+"vers": "2_10_1"
+},
+{
+"zone": "2_10_1",
+"faire": [
+{
+"type": "tue",
+"nom": "Plaguewing"
+}
+],
+"mode": "sortie",
+"vers": "2_10_2"
+},
+{
+"zone": "2_10_2",
+"faire": [
+{
+"type": "etape",
+"source": "Place {portal|set} in the plaza"
+}
+],
+"mode": "sortie",
+"vers": "2_10_7"
+},
+{
+"zone": "2_10_7",
+"faire": [],
+"mode": "waypoint",
+"vers": "2_10_town"
+},
+{
+"zone": "2_10_town",
+"faire": [
+{
+"type": "etape",
+"source": "Get {waypoint_get}"
+}
+],
+"mode": "sortie",
+"vers": "2_10_9"
+},
+{
+"zone": "2_10_9",
+"faire": [
+{
+"type": "fais_trial"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"livres": [
+"Lani"
+],
+"zone": "2_10_7",
+"faire": [
+{
+"type": "tue",
+"nom": "Vilenta"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "Labyrinth_Airlock",
+"faire": [
+{
+"type": "fais_lab"
+}
+],
+"mode": "waypoint",
+"vers": "2_10_2"
+},
+{
+"zone": "2_10_2",
+"faire": [],
+"mode": "sortie",
+"vers": "2_10_3"
+},
+{
+"zone": "2_10_3",
+"faire": [],
+"mode": "sortie",
+"vers": "2_10_4"
+},
+{
+"zone": "2_10_4",
+"faire": [
+{
+"type": "tue",
+"nom": "Avarius"
+}
+],
+"mode": "ville",
+"vers": null
+},
+{
+"zone": "2_10_2",
+"faire": [],
+"mode": "sortie",
+"vers": "2_10_5"
+},
+{
+"zone": "2_10_5",
+"faire": [],
+"mode": "sortie",
+"vers": "2_10_6"
+},
+{
+"zone": "2_10_6",
+"faire": [
+{
+"type": "tue",
+"nom": "Kitava"
+}
+],
+"mode": "sortie",
+"vers": "2_10_town"
+},
+{
+"zone": "2_10_town",
+"faire": [],
+"mode": "sortie",
+"vers": "2_11_endgame_town"
+},
+{
+"livres": [
+"Lani",
+"Lani"
+],
+"zone": "2_11_endgame_town",
+"faire": [],
+"mode": null,
+"vers": null
+}
+]
