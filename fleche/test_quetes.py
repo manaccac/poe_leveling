@@ -55,3 +55,12 @@ for i, leg in enumerate(quest.legs):
         wrong.append(text)
 assert not wrong, wrong
 print("ligne dorée OK")
+
+# vu en jeu : acte 1 rejoué avec un HUD resté à l'acte 2, la flèche annonçait « TP ou déco → The Caverns »
+suite = {"zone": "1_1_3", "cible": "1_2_14_2", "mode": "sortie", "vers": "1_2_14_2"}
+quetes.HUD.write_text(json.dumps({"suite": suite}), encoding="utf-8")
+assert quetes.Quest().follow("1_1_3") is None
+quest = quetes.Quest()
+assert quest.ahead("1_1_3", "1_2_14_2") and not quest.ahead("1_1_11_2", "1_2_1")   # fin d'acte
+assert not quest.ahead("1_2_14_3", "1_3_1") and not quest.ahead("1_2_3", "1_1_town")
+print("HUD d'un autre acte ignoré OK")

@@ -22,6 +22,11 @@ def touch(one, other):
     return any(b in AREAS.get(a, {}).get("connection_ids", []) for a, b in ((one, other), (other, one)))
 
 
+def act_of(area):
+    found = re.match(r"[12]_(\d+)_", area)
+    return int(found[1]) if found else None
+
+
 RUSH_KILLS = {"Hailrake", "The Dweller of the Deep", "Captain Fairgraves", "General Gravicius", "Abberath",
               "Ryslatha", "Gruthkul", "Gemling Legionnaires",
               "Yugul", "Shakari", "Garukhan",
@@ -98,6 +103,9 @@ class Quest:
                 return None
         except (OSError, ValueError, KeyError, TypeError):
             return None
+        target = suite.get("cible")
+        if target and self.ahead(zone, target):   # le HUD est resté sur un autre passage du jeu : il n'aide pas ici
+            return None
         visited = set((state.get("progress_v3") or {}).get("visited") or [])
         for i, leg in enumerate(self.legs):
             if leg["zone"] == zone and leg["mode"] == mode and name_of(leg["vers"]) == name_of(then) and mode != "waypoint":
@@ -105,7 +113,6 @@ class Quest:
                 return leg
         if mode == "waypoint":
             return self.by_waypoint(zone, then, visited)
-        target = suite.get("cible")
         if target and not touch(zone, target):   # le HUD dit « sors vers », mais aucune porte n'y mène
             for i, leg in enumerate(self.legs[:-1]):
                 if leg["zone"] == zone and to_town(leg) and self.legs[i + 1]["zone"] == target:
@@ -115,6 +122,15 @@ class Quest:
             return {"zone": zone, "faire": [], "mode": "ville", "vers": None, "puis": target}
         self.at = None
         return {"zone": zone, "faire": [], "mode": mode, "vers": then}
+
+    def ahead(self, zone, target):
+        """Vrai si le HUD vise un acte plus loin alors que le trajet n'y passe pas depuis cette zone :
+        il est resté sur une ancienne progression (acte 1 rejoué, HUD à l'acte 2)."""
+        here, there = act_of(zone), act_of(target)
+        if not here or not there or there <= here or zone.endswith("town") or target.endswith("town") or touch(zone, target):
+            return False
+        return not any(act_of(later["zone"]) == there for i, leg in enumerate(self.legs) if leg["zone"] == zone
+                       for later in self.legs[i + 1:i + 4])
 
     def by_waypoint(self, zone, then, visited):
         """Étape quand la suite se rejoint par waypoint. Le HUD ne dit que la suite : garde ce qui reste à faire ici."""
