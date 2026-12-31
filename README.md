@@ -42,13 +42,7 @@ It follows the zones you enter (read from the game's log file) and shows what to
 
 The arrow compares the map you are uncovering with known zone layouts and earlier runs, then points to where you need to go: the exit, the waypoint or the boss. When it is not sure, it says so.
 
-![Arrow pointing to the exit](docs/arrow-exit.png)
-
-![Arrow with the zone objectives](docs/arrow-objectives.png)
-
-![Arrow in a boss zone](docs/arrow-boss.png)
-
-*These in-game screenshots come from an earlier version with the French interface. The arrow now circles your character like a compass.*
+The arrow circles your character like a compass.
 
 ### 3. It learns
 
