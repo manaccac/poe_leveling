@@ -134,6 +134,7 @@ class Tracker:
     """Une zone : mosaïque des traits, trajet parcouru et portes repérées (en pixels de map)."""
 
     def __init__(self, walked=True):
+        self.no_entry = False       # zone sans icône de porte à l'arrivée
         self.walked = walked        # entré par une porte, et non par waypoint
         self.generation = 0         # augmente à chaque remise à zéro de la mosaïque
         self.inner_doors = False    # zone à portes intérieures (ailleurs, un saut de la map est un retour par waypoint)
@@ -335,7 +336,14 @@ class Tracker:
         # celles déjà prises vers une autre zone que la suite n'ont plus d'intérêt
         past = [door for zone, (turn, door) in self.taken.items() if turn == self.generation and self.aim_zone not in (None, zone)]
         seen = [d for d in seen if all(np.linalg.norm(d - p) > 100 for p in past)]
-        return [d for d in seen if self.entrance is None or np.linalg.norm(d - self.entrance) > 300]
+        start = self.start()
+        return [d for d in seen if start is None or np.linalg.norm(d - start) > 300]
+
+    def start(self):
+        """D'où tu viens : la porte d'entrée, ou là où tu apparais quand la zone n'en montre pas (Prisoner's Gate)."""
+        if self.entrance is None and self.no_entry and self.walked and self.path:
+            return self.path[0]
+        return self.entrance
 
     def jump(self):
         """Rang du 1er point après la dernière porte prise à l'intérieur de la zone (la map saute), ou 0."""
@@ -354,9 +362,9 @@ class Tracker:
         La sortie est loin de l'entrée ; une porte bien plus proche que les sorties connues (`known` : distances
         entrée-sortie de tes parties, demi-échelle) mène à une zone annexe.
         """
-        if self.entrance is None or not self.path:
+        if self.start() is None or not self.path:
             return None
-        here, doors, start = self.path[-1], self.other_doors(), self.entrance
+        here, doors, start = self.path[-1], self.other_doors(), self.start()
         since = self.jump()
         if since:   # tu as pris une porte intérieure : ni elle, ni celle par où tu arrives, ni ce qu'il y a derrière
             start, known = self.path[since], ()
@@ -485,6 +493,7 @@ def watch(results):
     if "relais" in sys.argv:     # relancé juste après un changement de zone : on la reprend depuis son début
         before, offset = last_area(2)[0], last_area()[1]
     trusted = False   # une porte vue dans cette zone est-elle forcément la sortie ?
+    reliable = False  # et une porte seule, l'est-elle presque toujours ?
     known = {}  # (zone, graine) -> carte déjà explorée de cette instance
     visit = None  # (zone, d'où tu venais, instance) de la visite en cours
     hints = json.loads((ROOT / "consignes.json").read_text(encoding="utf-8"))
@@ -554,7 +563,9 @@ def watch(results):
                 hint = consigne(tracker.guide, hints, leg) if zone else None
                 memory = None
                 tracker.inner_doors = zone in appris.ARENAS
+                tracker.no_entry = zone in appris.SANS_PORTE
                 trusted = appris.sure_doors(zone) if zone else False
+                reliable = bool(zone) and appris.lone_door(zone)
                 note(f"zone {zone} vers {going_to} depuis {before} à pied {tracker.walked}")
                 before = entered
                 first = dynamique.idea(tracker.guide, [], None, hint)[0] if zone and tracker.guide and not tracker.path else None
@@ -615,8 +626,10 @@ def watch(results):
                     if inner:   # porte intérieure prise : les plans ne montrent que la première partie
                         side = None
                     door, seen = tracker.exit_door(spans, only), None
+                    # une seule porte en plus de l'entrée, dans une zone où ça n'a presque jamais trompé : avant tout plan
+                    lone = reliable and not inner and door is not None and len(tracker.other_doors()) == 1
                     # zone à plusieurs portes : seulement une porte là où un plan met la sortie
-                    if door is not None and not only and not alone and not inner and len(spans) < 1 and tracker.entrance is not None and (
+                    if door is not None and not lone and not only and not alone and not inner and len(spans) < 1 and tracker.entrance is not None and (
                             tracker.guide.expects(door / 2, tracker.entrance / 2) is False):
                         door = None
                     if door is not None and only and side is not None and guess["but"] is not None and np.linalg.norm(
@@ -633,11 +646,14 @@ def watch(results):
                     if to_ring and (first is None or first == WAYPOINT_FIRST):   # ni la sortie, ni une porte
                         side = door = None
                     tracker.aim_zone = quest.next(quest.at) if quest.at is not None and leg is quest.legs[quest.at] else None
+                    lone = lone and door is not None and not first and not quetes.to_town(leg)
+                    if lone:
+                        side = None
                     known_door = tracker.door_to(quest.next(quest.at)) if quest.at is not None and leg is quest.legs[quest.at] else None
                     if known_door is not None and not first:   # tu es déjà passé par là dans cette map
                         side, door = None, known_door
                     if side is None and door is not None and not first and (
-                            known_door is not None or not (tracker.guide and tracker.guide.unsure and not spans)):
+                            known_door is not None or lone or not (tracker.guide and tracker.guide.unsure and not spans)):
                         here = tracker.path[-1]
                         seen = croquis.bearing(here, door)
                         if np.linalg.norm(door - here) > 150:   # contourne le mur s'il y en a un devant
@@ -645,7 +661,7 @@ def watch(results):
                             seen = seen if free is None else free
                         just_there = np.linalg.norm(door - here) <= 150
                         text = i18n.t("sortie_la" if just_there else "porte_la_bas")
-                        if only or known_door is not None:   # une seule suite : c'est elle
+                        if only or known_door is not None or lone and len(AREAS.get(zone, {}).get("connection_ids", [])) <= 2:
                             side = seen
                         elif len(set(AREAS.get(zone, {}).get("connection_ids", []))) > 2:   # caverne ou zone annexe possible
                             text, just_there = i18n.t("porte_a_verifier"), False

@@ -50,3 +50,29 @@ if len(records) >= 2:
     guess = dynamique.estimate(guide, way)
     assert guess["deja_vu"] and guess["niveau"] == "reconnu", guess
     print("layout déjà fait OK")
+
+# une porte seule n'est visée que dans les zones où elle a tenu parole
+import json as _json, tempfile
+from pathlib import Path
+root, appris.ROOT = appris.ROOT, Path(tempfile.mkdtemp())
+def partie(zone, n, porte, sortie):
+    folder = appris.ROOT / "atlas" / zone
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"essai{n}.json").write_text(_json.dumps({"entree": [0, 0], "portes": [[0, 0], porte], "sortie": sortie,
+                                                        "parti_vers": "1_1_9", "venait_de": "1_1_3", "trajet": [[0, 0]]}))
+for n in range(3):
+    partie("1_1_5", n, [900, 0], [905, 0])
+assert appris.lone_door("1_1_5") and not appris.lone_door("1_1_6")   # sans preuve : non
+partie("1_1_5", 3, [900, 0], [-900, 0])
+assert not appris.lone_door("1_1_5")                                 # une erreur sur quatre : trop
+appris.ROOT = root
+# Prisoner's Gate : on arrive de l'arène, sans porte derrière soi ; la porte vue devant est quand même la sortie
+tracker = Tracker()
+tracker.path = [np.array((1500, 1000)), np.array((1700, 900))]
+tracker.confirm(np.array((2300, 600)))
+assert tracker.entrance is None and tracker.exit_door() is None
+tracker.no_entry = True
+assert tuple(tracker.exit_door()) == (2300, 600) and tracker.entrance is None
+tracker.walked = False   # arrivé par le waypoint : une porte peut mener n'importe où, on n'en vise aucune
+assert tracker.exit_door() is None
+print("porte seule OK")

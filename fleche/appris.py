@@ -40,7 +40,10 @@ class Learned:
 
 
 JUMP = 150            # la map a été perdue entre deux points : on ne sait pas ce qu'il y a entre
-SANS_PORTE = {"1_1_8"}   # Prisoner's Gate : la porte d'entrée n'a pas d'icône, on part de là où tu apparais
+# pas d'icône de porte à l'arrivée (vu sur au moins deux parties à pied) : on part de là où tu apparais
+SANS_PORTE = {"1_1_8", "2_6_8",   # Prisoner's Gate
+              "1_2_1",            # The Southern Forest
+              "1_3_7"}            # The Battlefront
 ARENAS = {"1_1_7_2", "2_6_7_2"}   # la porte de sortie mène à une arène dans la même zone, la map saute ensuite
 
 
@@ -85,6 +88,25 @@ def sure_doors(zone):
             elif zone not in ARENAS:
                 return False
     return True if good else None
+
+
+def lone_door(zone):
+    """Vrai si, dans cette zone, la seule porte vue en plus de l'entrée s'est presque toujours révélée la sortie.
+
+    Compte tes parties et celles reçues. Mesuré : The Mud Flats 11 sur 11, The Coast 2 sur 7."""
+    good = bad = 0
+    for folder in ("atlas", "atlas_partage"):
+        for record in (ROOT / folder / zone).glob("*.json"):
+            visit = json.loads(record.read_text(encoding="utf-8"))
+            going = visit["parti_vers"] or ""
+            if record.stem in DAMAGED or visit.get("waypoint") or not entry_known(visit) or not visit["sortie"] \
+                    or not going or "town" in going or going == visit["venait_de"]:
+                continue
+            doors = [p for p in visit["portes"] if np.linalg.norm(np.array(p) - visit["entree"]) > 300]
+            if len(doors) == 1:
+                right = np.linalg.norm(np.array(doors[0]) - visit["sortie"]) < 60
+                good, bad = good + right, bad + (not right)
+    return zone not in ARENAS and good >= (2 if zone in SANS_PORTE else 3) and bad * 8 <= good
 
 
 def way_of(visit, end):
