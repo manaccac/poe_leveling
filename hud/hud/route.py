@@ -308,12 +308,15 @@ class Tracker:
         previous = self.previous
         if not is_town(area_id):
             self.previous = area_id
-        # Un acte d'avant, rejoué : deux zones d'affilée qui se suivent (hors ville) disent où tu en es vraiment.
-        if act and self.current is not None and act < self.legs[self.current].act and not is_town(area_id) \
-                and previous and area_act(previous) == act:
-            zones = [(i, leg.target) for i, leg in enumerate(self.legs) if leg.act == act and not is_town(leg.target)]
-            replay = next((i for (_, before), (i, target) in zip(zones, zones[1:])
-                           if before == previous and target == area_id), None)
+        # Un acte d'avant, rejoué. Ses deux premières zones (The Coast, The Mud Flats…) suffisent : on le recommence par là.
+        # Plus loin dans l'acte, il en faut deux qui se suivent, pour qu'un simple détour ne recule rien.
+        if act and self.current is not None and act < self.legs[self.current].act and not is_town(area_id):
+            zones = [(i, leg.target) for i, leg in enumerate(self.legs) if leg.act == act and not is_town(leg.target)
+                     and leg.target != NEW_CHARACTER_AREA]
+            replay = next((i for i, target in zones[:2] if target == area_id), None)
+            if replay is None and previous and area_act(previous) == act:
+                replay = next((i for (_, before), (i, target) in zip(zones, zones[1:])
+                               if before == previous and target == area_id), None)
             if replay is not None:
                 self.skip_to(replay)
                 return True

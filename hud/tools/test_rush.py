@@ -52,9 +52,11 @@ print("rush OK :", len(zones), "zones à l'acte 1")
 for steps in (normal, rush):
     tracker = Tracker(steps)
     tracker.jump_to_act(2)
-    for zone in ("1_1_town", "1_1_2"):
+    for zone in ("1_1_town", "1_1_5"):                     # une zone isolée au milieu de l'acte : un détour
         tracker.enter(zone)
-    assert tracker.legs[tracker.current].act == 2          # une seule zone : pas encore sûr
+    assert tracker.legs[tracker.current].act == 2
+    tracker.enter("1_1_2")                                 # The Coast, première zone : l'acte recommence
+    assert tracker.legs[tracker.current].target == "1_1_2"
     tracker.enter("1_1_3")
     assert tracker.legs[tracker.current].target == "1_1_3", tracker.legs[tracker.current].target
     tracker.enter("1_1_4_1")
