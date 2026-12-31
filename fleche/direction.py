@@ -488,6 +488,8 @@ def one_way(zone, before):
 
 def watch(results):
     """Boucle de fond : zone courante d'après le journal, puis une image par seconde."""
+    # les comparaisons de plans tournent à côté : sans ça, elles retardent de plusieurs secondes les premières images
+    sys.setswitchinterval(0.0005)
     tracker, zone, before, saved = Tracker(), None, last_area()[0], 0.0
     offset = LOG.stat().st_size  # on attend la prochaine zone : il faut voir l'entrée
     if "relais" in sys.argv:     # relancé juste après un changement de zone : on la reprend depuis son début
