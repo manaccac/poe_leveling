@@ -59,6 +59,11 @@ def only_way(zone, came_from, going):
     return bool(came_from) and links == {came_from, going} or QUEST_EXITS.get(zone) == {going}
 
 
+def town_exit(zone, going):
+    """Vrai si la suite de la route part à pied de cette zone vers la ville (The Southern Forest, City of Sarn…)."""
+    return "town" in (going or "") and QUEST_EXITS.get(zone) == {going}
+
+
 def exits_of(visit, going_to=None):
     """[la porte vers la suite de la route], ou [] si cette partie ne la montre pas.
 
@@ -74,8 +79,10 @@ def exits_of(visit, going_to=None):
         return []
     if going_to and going != going_to and going and "town" not in going and not (going_to == "1_1_3" and side(going)):
         return []   # cette partie est sortie ailleurs
-    if visit["sortie"] and going and "town" not in going and going != visit["venait_de"] and (
-            not side(going) or going == going_to or only_way(visit["zone"], visit["venait_de"], going)):
+    # vers la ville à pied : même venu de la ville (zone refaite), tant qu'on n'est pas ressorti par où on est entré
+    home = town_exit(visit["zone"], going) and bool(visit["sortie"]) and np.linalg.norm(entry - visit["sortie"]) > 150
+    if visit["sortie"] and going and (home or "town" not in going and going != visit["venait_de"] and (
+            not side(going) or going == going_to or only_way(visit["zone"], visit["venait_de"], going))):
         close = [p for p in doors if np.linalg.norm(np.array(p) - visit["sortie"]) < 60]
         return close[:1] or [visit["sortie"]]
     if visit["zone"] == "1_1_2" and doors and going_to in (None, "1_1_3"):   # The Mud Flats est la porte de gauche (vérifié sur une partie)
@@ -100,7 +107,8 @@ def nettoyer(visit, record):
     sortie, doors = visit["sortie"], visit["portes"]
     if sortie and not positions.porte_pres(sortie, doors):
         card = record.with_name(record.stem + "_carte.png")
-        if positions.portail(visit["parti_vers"], sortie, doors) or card.exists() and positions.perdue(
+        portal = not town_exit(visit.get("zone"), visit["parti_vers"]) and positions.portail(visit["parti_vers"], sortie, doors)
+        if portal or card.exists() and positions.perdue(
                 sortie, doors, cv2.imdecode(np.fromfile(card, np.uint8), 0) > 128):
             visit["sortie"] = None
     return visit
@@ -136,7 +144,7 @@ def lone_door(zone):
             visit = lire(record)
             going = visit["parti_vers"] or ""
             if record.stem in DAMAGED or visit.get("waypoint") or not entry_known(visit) or not visit["sortie"] \
-                    or not going or "town" in going or going == visit["venait_de"]:
+                    or not going or not town_exit(zone, going) and ("town" in going or going == visit["venait_de"]):
                 continue
             doors = [p for p in visit["portes"] if np.linalg.norm(np.array(p) - visit["entree"]) > 300]
             if len(doors) == 1:
