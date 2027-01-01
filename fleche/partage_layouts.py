@@ -38,6 +38,8 @@ MAX_SIDE, MAX_COORD = 4096, 4095
 MAX_DOORS, MIN_PATH, MAX_PATH = 50, 5, 5000
 LOT, MAX_LOT_OCTETS = 5, 7 * 1024 * 1024           # le serveur PoE Hub refuse les corps de plus de 8 Mo
 PAGE, MAX_PAGES = 50, 100
+BILANS_PAR_FOIS = 40        # noter une partie coûte un peu de calcul, et le jeu tourne
+MAX_FLECHES = 2000
 MAX_REPONSE = 40 * 1024 * 1024
 GARDEES = 200           # parties reçues gardées par zone, les dernières arrivées
 TIMEOUT = 90          # le serveur gratuit dort, puis traite lentement
@@ -283,6 +285,60 @@ class Partage:
             out["en_attente"] = len(etat["file"])
         return out
 
+    # -- bilans : ce que la flèche a affiché, pour le tableau de bord public ---------
+    def bilan(self, key, journal):
+        """Bilan d'une partie envoyée : heure, sortie, flèches notées. Ni nom de zone, ni instance, ni minute."""
+        import notation   # ici seulement : tout le reste du partage s'en passe
+        record = self.atlas / f"{key}.json"
+        visit = json.loads(record.read_text(encoding="utf-8"))
+        card = cv2.imdecode(np.fromfile(record.with_name(record.stem + "_carte.png"), np.uint8), cv2.IMREAD_GRAYSCALE)
+        read = notation.lire_partie(visit, card, journal.get(record.stem, []))
+        arrows = lambda rows: [[int(v) for v in row] for row in rows[:MAX_FLECHES]]
+        out = {"played": record.stem[:11], "kind": read["genre"], "moments": int(read["moments"]),
+               "fixed": read["corrige"], "exit": read["sortie"],
+               "green": arrows(read["fleches"]), "orange": arrows(read["oranges"])}
+        if read["corrige"]:
+            out["path"] = read["trajet"]
+        return out
+
+    def envoyer_bilans(self):
+        """{"envoyes", "en_attente", "erreur"} : les bilans des parties déjà sur le serveur qui n'en ont pas."""
+        out = {"envoyes": 0, "en_attente": 0, "erreur": None}
+        with self.verrou:
+            r = self.pret("envoi")
+            if not r:
+                out["erreur"] = "envoi désactivé"
+                return out
+            etat, url = self.etat(), r["url"]
+            done = set(etat.setdefault("bilans", {}).setdefault(url, []))
+            waiting = [(key, ident) for key, ident in etat["envoyes"].get(url, {}).items()
+                       if key not in done and re.fullmatch(r"[0-9a-f]{64}", str(ident))]
+            if waiting:
+                import notation
+                journal = notation.oranges_du_journal(self.racine / "direction.log", self.atlas)
+            todo = waiting[-BILANS_PAR_FOIS:]
+            for start in range(0, len(todo), 20):
+                batch, keys = [], []
+                for key, ident in todo[start:start + 20]:
+                    try:
+                        batch.append({"id": ident, **self.bilan(key, journal)})
+                    except Exception:   # partie effacée ou illisible : on n'y reviendra pas
+                        pass
+                    keys.append(key)
+                try:
+                    reply = self.requete(r, "POST", "/bilans", {"records": batch}) if batch else {"accepted": 0}
+                    out["envoyes"] += int(reply["accepted"])
+                except urllib.error.HTTPError as error:
+                    out["erreur"] = f"erreur {error.code} du serveur"
+                    break
+                except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as error:
+                    out["erreur"] = f"serveur injoignable ou réponse illisible : {error}"
+                    break
+                etat["bilans"][url] += keys
+                ecrire_json(self.suivi, etat)
+            out["en_attente"] = len(waiting) - len([k for k, _ in waiting if k in set(etat["bilans"][url])])
+        return out
+
     # -- réception -------------------------------------------------------------------
     def ranger(self, record, patch):
         visit, png = valider(record)
@@ -331,7 +387,7 @@ class Partage:
 
     def synchroniser(self):
         out = {}
-        for name, work in (("envoi", self.envoyer), ("reception", self.recevoir)):
+        for name, work in (("envoi", self.envoyer), ("bilans", self.envoyer_bilans), ("reception", self.recevoir)):
             try:
                 out[name] = work()
             except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:   # disque, fichier abîmé
@@ -354,7 +410,7 @@ class Partage:
                 return f"serveur injoignable ou réponse illisible : {error}"
             etat = self.etat()
             etat["exclus"] = sorted(set(etat["exclus"]) | set(self.parties()))
-            etat["file"], etat["envoyes"] = [], {}
+            etat["file"], etat["envoyes"], etat["bilans"] = [], {}, {}
             ecrire_json(self.suivi, etat)
         return None
 

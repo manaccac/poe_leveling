@@ -18,6 +18,10 @@ Si un réglage est faux, la flèche te le dit et n'enregistre rien.
 
 Prévu pour un jeu en anglais, en mode fenêtré plein écran. La taille de l'écran (1080p, 2K, 4K, écran large) est
 détectée toute seule.
+
+Ce que montre la flèche :
+  - Flèche : où courir maintenant. Verte = sûr, orange = probable.
+
 F8 verrouille le guide, F9 change sa taille (détaillé, compact, mini), F10 ferme la flèche.
 Pour tout fermer d'un coup : clic droit sur l'icône PoE Leveling près de l'horloge (souvent dans les icônes cachées, ^).
 

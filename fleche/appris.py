@@ -7,6 +7,7 @@ import numpy as np
 
 import itineraire
 import partage_layouts
+import positions
 from consignes import side
 
 ROOT = Path(__file__).parent
@@ -70,13 +71,36 @@ def exits_of(visit, going_to=None):
     return []
 
 
+def lire(record):
+    return nettoyer(json.loads(record.read_text(encoding="utf-8")), record)
+
+
+def nettoyer(visit, record):
+    """La fiche d'une partie, les sauts de position réparés et une sortie douteuse oubliée."""
+    if visit.get("zone") not in ARENAS:   # dans une arène, un vrai saut de la map peut ressembler à un panneau
+        shift = positions.decalages(visit["trajet"])
+        if shift.any():
+            if visit["entree"] == visit["trajet"][0]:
+                visit["entree"] = (np.array(visit["entree"]) + shift[0]).tolist()
+            if visit["sortie"]:
+                visit["sortie"] = (np.array(visit["sortie"]) + shift[-1]).tolist()
+            visit["trajet"] = (np.array(visit["trajet"]) + shift).tolist()
+    sortie, doors = visit["sortie"], visit["portes"]
+    if sortie and not positions.porte_pres(sortie, doors):
+        card = record.with_name(record.stem + "_carte.png")
+        if positions.portail(visit["parti_vers"], sortie, doors) or card.exists() and positions.perdue(
+                sortie, doors, cv2.imdecode(np.fromfile(card, np.uint8), 0) > 128):
+            visit["sortie"] = None
+    return visit
+
+
 def sure_doors(zone):
     """Vrai si, dans tes parties de cette zone, toute porte vue loin de l'entrée était la sortie (au moins une fois).
 
     None si aucune partie ne permet de le dire. The Fellshrine Ruins montre des icônes orange qui ne sont pas des sorties. Upper Prison : portes intérieures, gérées à part."""
     good = 0
     for record in (ROOT / "atlas" / zone).glob("*.json"):
-        visit = json.loads(record.read_text(encoding="utf-8"))
+        visit = lire(record)
         going = visit["parti_vers"] or ""
         if record.stem in DAMAGED or not visit["portes"] or visit["portes"][0] != visit["entree"] or not visit["sortie"] or "town" in going or going == visit["venait_de"]:
             continue
@@ -97,7 +121,7 @@ def lone_door(zone):
     good = bad = 0
     for folder in ("atlas", "atlas_partage"):
         for record in (ROOT / folder / zone).glob("*.json"):
-            visit = json.loads(record.read_text(encoding="utf-8"))
+            visit = lire(record)
             going = visit["parti_vers"] or ""
             if record.stem in DAMAGED or visit.get("waypoint") or not entry_known(visit) or not visit["sortie"] \
                     or not going or "town" in going or going == visit["venait_de"]:
@@ -179,7 +203,7 @@ def received(folder, zone, going_to, patch, mine, room, from_waypoint=False):
             header = record.with_name(record.stem + "_carte.png").read_bytes()[16:24]
             if int.from_bytes(header[:4], "big") * int.from_bytes(header[4:], "big") > SHARED_PIXELS:
                 continue
-            layout = usable(record, visit, going_to, "ami-", from_waypoint)
+            layout = usable(record, nettoyer(visit, record), going_to, "ami-", from_waypoint)   # après les limites de taille
         except (OSError, ValueError, KeyError, TypeError, IndexError, cv2.error):
             continue   # une partie reçue ne doit jamais empêcher de charger la zone
         if layout and not any(alike(layout, other) for other in mine + out):
@@ -199,7 +223,7 @@ def learned(zone, before=None, going_to=None, shared=None, from_waypoint=False):
     for record in sorted((ROOT / "atlas" / zone).glob("*.json"), reverse=True):
         if before and record.stem >= before or record.stem in DAMAGED:
             continue
-        layout = usable(record, json.loads(record.read_text(encoding="utf-8")), going_to, from_waypoint=from_waypoint)
+        layout = usable(record, lire(record), going_to, from_waypoint=from_waypoint)
         if layout:
             out.append(layout)
         if len(out) == LATEST:

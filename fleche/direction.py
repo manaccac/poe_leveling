@@ -39,6 +39,7 @@ from capture_minimap import AREA, LOG, game_box, real_pixels, start_box
 import issues
 import morceaux
 import partage_layouts
+import positions
 from minimap import MASKED, ROOT, borders, lines, unexplored
 
 CENTER = np.array((960, 520))  # ton perso sur l'écran (ramené à 1920x1080, voir ecran.py)
@@ -157,7 +158,7 @@ class Tracker:
         self.taken = {}             # zone voisine -> (génération, porte prise pour y aller)
         self.step = None            # étape de quête visée par `guide`
         self.passed = {}            # porte -> images passées juste à côté sans la prendre
-        self.shown = []             # (position, cap affiché, ancien cap) à chaque affichage, pour mesurer
+        self.shown = []             # (position, cap vert, ancien cap, cap orange), pour mesurer
         self.photos = []            # centre de l'écran de chaque image, pour régler la lecture
         self.restart()
 
@@ -252,6 +253,7 @@ class Tracker:
             if not self.place(soft):
                 self.restart()
                 self.place(soft)
+        before = self.path[-1] if self.path and self.blind <= 2 else None   # position assez fraîche pour comparer
         self.lost = self.blind = 0
         self.missed = []
         x, y = self.offset
@@ -275,7 +277,7 @@ class Tracker:
             area[(soft > 0) & (hits < 2)] = 1   # ce qui vient d'apparaître reste provisoirement
         self.film.append((time.time(), int(x), int(y), cv2.imencode(".png", (soft * 100 + blue * 155).astype(np.uint8))[1]))
         origin = self.offset * 2
-        self.path.append(self.standing(origin + CENTER))
+        self.path.append(self.standing(origin + CENTER, before))
         ring, alike = waypoint(image) if max((r[1] for r in self.rings), default=0) < 4 else (None, 0)
         if ring is not None:
             spot = origin + ring
@@ -307,9 +309,9 @@ class Tracker:
                 self.doors.append([spot, 1])
         return True
 
-    def standing(self, center):
+    def standing(self, center, before=None):
         """Ta position, si le centre de l'écran est en `center` : un panneau qui s'ouvre décale l'écran, pas ton perso."""
-        return center + (self.panel, 0)
+        return positions.debout(before, center, self.panel)
 
     def walls(self):
         """Vrais murs seulement : le trait bleu entoure ce que tu as exploré, il est ouvert."""
@@ -436,6 +438,18 @@ def consigne(guide, hints, leg):
     if side is not None and caps and all(dynamique.gap(side, cap) > 90 for cap in caps):
         return None   # aucun plan ne met de sortie de ce côté : la phrase est fausse
     return hint
+
+
+def ends_here(leg):
+    """Vrai si le but est dans la zone (un boss, puis la ville). Sans rien à y faire, le guide vise une zone plus loin :
+    la flèche mène alors à la sortie, comme d'habitude."""
+    return quetes.to_town(leg) and bool(leg["faire"])
+
+
+def leads_to(guess, door, here):
+    """Vrai si le chemin reconnu mène à cette porte et qu'elle est encore loin : on suit le chemin, pas la porte."""
+    return bool(guess and guess["cap"] is not None and guess["but"] is not None
+                and np.linalg.norm(door / 2 - guess["but"]) <= 150 and np.linalg.norm(door - here) > 150)
 
 
 def hide_compass(image, angle):
@@ -630,7 +644,7 @@ def watch(results):
                         tracker.guide.update(tracker)  # la comparaison tourne en arrière-plan
                         guess = dynamique.estimate(tracker.guide, tracker.path[-1] / 2)
                         others = tracker.other_doors()
-                        for name in () if quetes.to_town(leg) else dynamique.visit(   # un boss n'a pas de porte
+                        for name in () if ends_here(leg) else dynamique.visit(   # un boss n'a pas de porte
                                 tracker.guide, tracker.path[-1] / 2, [d / 2 for d in others]):
                             note(f"plan écarté {name} : pas de porte à sa sortie")
                         # parti du waypoint : jamais vert, pas assez vérifié
@@ -658,7 +672,7 @@ def watch(results):
                             door / 2 - guess["but"]) > 150:   # une porte vue vaut mieux qu'un plan qui la met ailleurs
                         note("porte vue ailleurs que sur le plan")
                         side = None
-                    text = dynamique.text(guess, hint)
+                    text = dynamique.text(guess, hint, sortie=not ends_here(leg))
                     just_there = bool(guess and guess["niveau"] == "reconnu" and guess["arrive"])
                     first = tracker.guide.quest if tracker.guide else None   # objectif avant la sortie
                     ring, to_ring = tracker.waypoint, quetes.to_waypoint(leg)
@@ -668,12 +682,16 @@ def watch(results):
                     if to_ring and (first is None or first == WAYPOINT_FIRST):   # ni la sortie, ni une porte
                         side = door = None
                     tracker.aim_zone = quest.next(quest.at) if quest.at is not None and leg is quest.legs[quest.at] else None
-                    lone = lone and door is not None and not first and not quetes.to_town(leg)
+                    planned = side   # le chemin du plan, avant qu'une porte vue ne prenne sa place
+                    lone = lone and door is not None and not first and not ends_here(leg)
                     if lone:
                         side = None
                     known_door = tracker.door_to(quest.next(quest.at)) if quest.at is not None and leg is quest.legs[quest.at] else None
                     if known_door is not None and not first:   # tu es déjà passé par là dans cette map
                         side, door = None, known_door
+                    agreed = planned is not None and door is not None and not first and leads_to(guess, door, tracker.path[-1])
+                    if agreed:   # porte et plan d'accord : le chemin évite les murs, la porte seule non
+                        side = planned
                     if side is None and door is not None and not first and (
                             known_door is not None or lone or not (tracker.guide and tracker.guide.unsure and not spans)):
                         here = tracker.path[-1]
@@ -687,7 +705,7 @@ def watch(results):
                             side = seen
                         elif arena or len(set(AREAS.get(zone, {}).get("connection_ids", []))) > 2:   # porte intérieure, caverne ou zone annexe
                             text, just_there = i18n.t("porte_a_verifier"), False
-                    if quetes.to_town(leg) and just_there:   # le boss, pas une sortie
+                    if ends_here(leg) and just_there:   # le boss, pas une sortie
                         text = i18n.t("cest_ici")
                     chest = None if side is None or seen is not None else dynamique.detour(tracker.guide, tracker.path[-1] / 2)
                     if chest is not None:
@@ -714,7 +732,7 @@ def watch(results):
                         elif to_ring and (first is None or first == WAYPOINT_FIRST):
                             show, text = None, i18n.t("cherche_waypoint")
                     # flèche verte d'après un plan, contredite par des morceaux d'anciennes maps : orange
-                    if sure and guess and show == guess["cap"] and tracker.path and doubt.against(
+                    if sure and not agreed and guess and show == guess["cap"] and tracker.path and doubt.against(
                             zone, tracker.canvas, tracker.path[-1] / 2, show):
                         sure, text = False, dynamique.text(None, hint, show, False)
                         note("morceaux pas d'accord")
@@ -771,7 +789,7 @@ def watch(results):
                     side = show if sure else None
                     if placed and tracker.path:
                         tracker.shown.append((tracker.path[-1], None if side is None else round(side),
-                                              way and round(way[0])))
+                                              way and round(way[0]), None if sure or show is None else round(show)))
                         note(f"affiché {None if show is None else round(show)} {'sûr' if sure else 'peut-être'} {text}")
                     note(f"traits {tracker.pixels} recalée {placed} points {len(tracker.path)} "
                          f"direction {(round(way[0]), way[1]) if way else None} "
@@ -847,7 +865,8 @@ def show():
         global drawn
         canvas.delete("all")
         dial.delete("all")
-        drawn, size = angle, view.taille
+        drawn = angle
+        size = view.taille
         if angle is not None:
             for width, color in ((16, "#14110f"), (9, "#5dff5d" if sure else "#ffa030")):
                 dial.create_line(*compass(angle), fill=color, width=size(width), arrow="last",

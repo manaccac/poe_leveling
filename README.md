@@ -67,7 +67,7 @@ Menu **☰** → **Rush mode: shortest path** removes side objectives, trials an
 
 ## What is shared
 
-Nothing without your consent, asked at first launch (menu **☰** → **Share my runs**). If you say yes: the shape of campaign zones, your path, doors and boss positions. No screenshots, no account or character names, no build. Endgame maps are not recorded.
+Nothing without your consent, asked at first launch (menu **☰** → **Share my runs**). If you say yes: the shape of campaign zones, your path, doors and boss positions, and the arrows the tool showed you, with the date and hour of the run. These arrows appear without any name on a public dashboard. No screenshots, no account or character names, no build. Endgame maps are not recorded.
 
 ## Credits
 

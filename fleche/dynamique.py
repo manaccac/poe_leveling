@@ -266,11 +266,16 @@ def blend(ideas):
     return math.degrees(math.atan2(y, x)) % 360
 
 
-def text(e, hint=None, cap=None, stuck=False):
-    """Commentaire sous la flèche. `cap` : flèche orange (estimation)."""
+SOON = 250   # reste à courir (demi-échelle) : environ 8 s à l'allure de nos 167 parties, chemin médian 630
+
+
+def text(e, hint=None, cap=None, stuck=False, sortie=True):
+    """Commentaire sous la flèche. `cap` : flèche orange (estimation). `sortie` : faux quand le but est un boss."""
     words = sentence(hint)
     if e and e["niveau"] == "reconnu":
-        return i18n.t("sortie_la" if e["arrive"] else "sur")
+        if e["arrive"] or not sortie or e.get("reste") is None:
+            return i18n.t("sortie_la" if e["arrive"] else "sur")
+        return i18n.t("chemin_loin" if e["reste"] > SOON else "chemin_bientot")
     if cap is None:
         return words or i18n.t("je_cherche")
     if stuck:

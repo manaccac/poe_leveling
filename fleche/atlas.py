@@ -6,6 +6,7 @@ import cv2
 import numpy as np
 
 import partage_layouts
+import positions
 from minimap import ROOT
 
 FOLDER = ROOT / "atlas"
@@ -33,8 +34,14 @@ def save(tracker, zone, came_from, went_to, seed, walked_out, names, folder=FOLD
         "sortie": local(tracker.path[-1]) if walked_out and tracker.blind < 5 else None,
         "portes": [local(door) for door in tracker.confirmed],
         "trajet": [local(point) for point in tracker.path],
-        "affichages": [[local(point), sketch, usual] for point, sketch, usual in tracker.shown],
+        "affichages": [[local(point), sketch, usual] for point, sketch, usual, _ in tracker.shown],
+        "oranges": [[local(point), cap] for point, _, _, cap in tracker.shown if cap is not None],
     }
+    # un portail vers la ville, ou une position perdue en quittant la zone : la sortie reste inconnue
+    if visit["sortie"]:
+        doors = visit["portes"] + [local(door) for door, _ in getattr(tracker, "doors", [])]
+        if positions.portail(went_to, visit["sortie"], doors) or positions.perdue(visit["sortie"], doors, crop):
+            visit["sortie"] = None
     # map jamais affichée, ou mal suivie : la partie reste chez toi, elle tromperait les autres
     frames = getattr(tracker, "frames", 0)
     if len(tracker.path) < 0.5 * frames or getattr(tracker, "unseen", 0) >= 10 and not getattr(tracker, "proven", True):
