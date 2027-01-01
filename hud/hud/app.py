@@ -16,6 +16,7 @@ from route import AREAS, NEW_CHARACTER_AREA, PASSIVES, QUESTS, Tracker, area_nam
 from timer import RunTimer, clock
 
 import i18n
+from i18n import icone
 from i18n.rendu import npc_name, quest_name, town_line
 
 def sharing():
@@ -746,4 +747,6 @@ if __name__ == "__main__":
         pass
     hud = Hud()
     hud.root.after(800, hud.offer_sharing)
+    tray = icone.Icone(hud.root, hud.quit)
+    hud.root.bind("<Destroy>", lambda event: event.widget is hud.root and tray.stop())   # fermé par ✕
     hud.root.mainloop()

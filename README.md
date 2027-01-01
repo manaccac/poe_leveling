@@ -63,6 +63,7 @@ Menu **☰** → **Rush mode: shortest path** removes side objectives, trials an
 - **F8**: lock or unlock the guide, to move it
 - **F9**: change the guide size (detailed, compact, mini)
 - **F10**: close the arrow
+- **Close everything**: right-click the PoE Leveling icon near the clock (often in the hidden icons, **^**)
 
 ## What is shared
 

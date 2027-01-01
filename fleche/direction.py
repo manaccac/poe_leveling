@@ -30,7 +30,7 @@ import boss
 import croquis
 import ecran
 import i18n
-from i18n import rendu
+from i18n import icone, rendu
 import quetes
 import reglages_jeu
 import dynamique
@@ -872,6 +872,8 @@ def show():
     results = queue.Queue()
     threading.Thread(target=watch, args=(results,), daemon=True).start()
 
+    tray = icone.Icone(root, root.destroy)
+
     def poll():
         while not results.empty():
             angle, message, sure, todo, unknown = results.get()
@@ -882,6 +884,7 @@ def show():
             settle()
             draw(*last[0], **last[1])
         if user32.GetAsyncKeyState(KEY_QUIT) & 0x8000:
+            tray.stop()
             root.destroy()
             return
         root.after(100, poll)
