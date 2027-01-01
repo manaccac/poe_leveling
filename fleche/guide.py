@@ -11,6 +11,7 @@ import croquis
 import dynamique
 import itineraire
 import quetes
+import votes
 
 cv2.setNumThreads(2)   # ne pas prendre tous les cœurs au jeu
 
@@ -26,6 +27,8 @@ class Guide:
         self.from_waypoint = from_waypoint
         # chaque partie est calée sur son départ : porte d'entrée ou waypoint, jamais l'un pour l'autre
         self.own = appris.learned(zone, before, going_to, from_waypoint=from_waypoint)
+        # vérifié seulement pour les arrivées à pied
+        self.vote = votes.Vote(self.own) if self.own and not from_waypoint else None
         self.plans = croquis.layouts(zone, from_waypoint)        # plans d'internet : plusieurs secondes par comparaison
         # la quête veut une sortie précise : les plans ne visent qu'elle, ou rien du tout s'ils ne la montrent pas
         self.going_to, self.unsure = going_to, False   # `unsure` : je ne sais pas laquelle des sorties est la bonne
@@ -119,6 +122,8 @@ class Guide:
         self.rounds = 0         # comparaisons faites avec les plans d'internet
         self.own_name = None    # ta partie en tête à la dernière comparaison
         self.own_streak = 0     # comparaisons d'affilée où une de tes parties se détache
+        if getattr(self, "vote", None):
+            self.vote.reset()
         self.compared = self.own_compared = 0   # points du trajet lors des dernières comparaisons
 
     @property
@@ -143,16 +148,21 @@ class Guide:
         if not door:   # sans la porte d'entrée, le calage exact est impossible
             return
         seen = comparer.observe(walls, path[0], path, comparer.SEARCH_DOOR)
-        fits, mine = {}, itineraire.dense(path)
+        fits, mine, rows = {}, itineraire.dense(path), []
+        vote = getattr(self, "vote", None)   # boss.Memory n'en a pas
         for layout in self.own:
             score, scale, base = comparer.fit_own(seen, layout)
             fits[layout.name] = (score, scale, base + low)
             away = np.linalg.norm(mine[:, None] - (layout.walk + base)[None], axis=2).min(axis=1)
             self.along[layout.name] = (float(np.mean(away < dynamique.LANE)), float(away[-1]))
+            if vote:
+                rows.append(votes.mesurer(seen, layout, base, mine, away, score))
         self.fits = {**self.fits, **fits}
         now = dynamique.own_leader(self)
         self.own_streak = 0 if not now else self.own_streak + 1 if now == self.own_name else 1
         self.own_name = now
+        if vote:
+            vote.voter(rows, self.walk, now if self.own_streak >= dynamique.OWN_STREAK else None)
 
     def compare_plans(self, snapshot):
         walls, path, low, door = snapshot

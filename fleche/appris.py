@@ -8,7 +8,8 @@ import numpy as np
 import itineraire
 import partage_layouts
 import positions
-from consignes import side
+import quetes
+from consignes import AREAS, side
 
 ROOT = Path(__file__).parent
 LATEST = 40   # parties gardées par zone, les plus récentes (20 ms chacune)
@@ -48,6 +49,16 @@ SANS_PORTE = {"1_1_8", "2_6_8",   # Prisoner's Gate
 ARENAS = {"1_1_7_2", "2_6_7_2"}   # la porte de sortie mène à une arène dans la même zone, la map saute ensuite
 
 
+QUEST_EXITS = quetes.Quest().exits   # zone -> où le trajet des quêtes sort à pied
+
+
+def only_way(zone, came_from, going):
+    """Vrai si `going` est la seule suite de cette zone, sur la carte du monde en arrivant de `came_from` ou d'après
+    les quêtes : même un cul-de-sac est alors la bonne sortie."""
+    links = set(AREAS.get(zone, {}).get("connection_ids", []))
+    return bool(came_from) and links == {came_from, going} or QUEST_EXITS.get(zone) == {going}
+
+
 def exits_of(visit, going_to=None):
     """[la porte vers la suite de la route], ou [] si cette partie ne la montre pas.
 
@@ -63,7 +74,8 @@ def exits_of(visit, going_to=None):
         return []
     if going_to and going != going_to and going and "town" not in going and not (going_to == "1_1_3" and side(going)):
         return []   # cette partie est sortie ailleurs
-    if visit["sortie"] and going and "town" not in going and going != visit["venait_de"] and (not side(going) or going == going_to):
+    if visit["sortie"] and going and "town" not in going and going != visit["venait_de"] and (
+            not side(going) or going == going_to or only_way(visit["zone"], visit["venait_de"], going)):
         close = [p for p in doors if np.linalg.norm(np.array(p) - visit["sortie"]) < 60]
         return close[:1] or [visit["sortie"]]
     if visit["zone"] == "1_1_2" and doors and going_to in (None, "1_1_3"):   # The Mud Flats est la porte de gauche (vérifié sur une partie)

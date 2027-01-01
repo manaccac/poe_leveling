@@ -16,6 +16,7 @@ import croquis
 import i18n
 import issues
 import itineraire
+import votes
 
 # rejeu de 42 parties avec comparer.judge : 0,28 à 0,35 donnent la même chose ; avance 0,05 : faux à The Climb
 GOOD, LEAD = 0.35, 0.08   # plan d'internet : note minimale, avance sur le premier plan qui sort ailleurs
@@ -132,7 +133,33 @@ def visit(guide, position, doors):
 
 
 def estimate(guide, position):
-    """{"cap" (ou None), "niveau", "nom", "note", "but", "reste", "deja_vu", "arrive"} : quoi montrer maintenant."""
+    """{"cap" (ou None), "niveau", "nom", "note", "but", "reste", "deja_vu", "arrive"} : quoi montrer maintenant.
+
+    Si aucune map ne se détache, ou si tu es hors de son chemin : le vote de toutes les parties (votes.py)."""
+    out = recognized(guide, position)
+    return out if out["cap"] is not None else voted(guide, position) or out
+
+
+def voted(guide, position):
+    """Comme estimate(), d'après l'emplacement de sortie élu, ou None si le vote n'est pas assez net."""
+    choice = guide.vote.choix if getattr(guide, "vote", None) else None
+    if choice is None or choice[1] < votes.SEUIL or guide.vote.suite < STREAK:
+        return None
+    for name in choice[0][:3]:   # le chemin de la partie la plus ressemblante qui passe près de toi
+        layout = next(l for l in guide.own if l.name == name)
+        if name in guide.rejected or name not in guide.fits:
+            continue
+        _, scale, base = guide.fits[name]
+        aim, off, left = itineraire.ahead((layout.way - layout.entrance) * scale + base, position)
+        if off <= itineraire.OFF:
+            goal = np.asarray(base) + (layout.way[-1] - layout.entrance) * scale
+            return {"cap": croquis.bearing(position, aim), "niveau": "reconnu", "nom": f"vote {name}", "note": choice[1],
+                    "but": goal, "reste": left, "deja_vu": False, "arrive": bool(np.linalg.norm(goal - position) < ARRIVED)}
+    return None
+
+
+def recognized(guide, position):
+    """Comme estimate(), d'après la seule map qui se détache (une de tes parties, sinon un plan d'internet)."""
     own = own_leader(guide) if guide.own_streak >= OWN_STREAK else None
     plan = guide.leader if not own and guide.leader and guide.streak >= STREAK else None
     out = {"cap": None, "niveau": "muet", "nom": own or plan, "note": 0.0, "but": None, "reste": None,
