@@ -147,7 +147,7 @@ def voted(guide, position):
         return None
     for name in choice[0][:3]:   # le chemin de la partie la plus ressemblante qui passe près de toi
         layout = next(l for l in guide.own if l.name == name)
-        if name in guide.rejected or name not in guide.fits:
+        if name in guide.rejected or name not in guide.fits or guide.fits[name][0] < getattr(guide, "vote_min", 0.0):
             continue
         _, scale, base = guide.fits[name]
         aim, off, left = itineraire.ahead((layout.way - layout.entrance) * scale + base, position)

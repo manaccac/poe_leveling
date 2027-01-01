@@ -647,8 +647,9 @@ def watch(results):
                         for name in () if ends_here(leg) else dynamique.visit(   # un boss n'a pas de porte
                                 tracker.guide, tracker.path[-1] / 2, [d / 2 for d in others]):
                             note(f"plan écarté {name} : pas de porte à sa sortie")
-                        # parti du waypoint : jamais vert, pas assez vérifié
-                        side = None if tracker.guide.from_waypoint or tracker.guide.quest else guess["cap"]
+                        # parti du waypoint : vert seulement là où il se confond avec l'arrivée à pied, ailleurs pas assez vérifié
+                        unsure = tracker.guide.from_waypoint and zone not in appris.MEME_DEPART
+                        side = None if unsure or tracker.guide.quest else guess["cap"]
                         note(f"plan {guess['nom']} {guess['niveau']} note {guess['note']:.2f} "
                              f"moi {tracker.guide.own_streak} suite {tracker.guide.streak} tour {tracker.guide.rounds} en {tracker.guide.spent:.1f} s")
                     spans = [np.linalg.norm(np.array(e) - l.entrance) for l in tracker.guide.own for e in l.exits[:1]

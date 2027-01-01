@@ -29,6 +29,9 @@ class Guide:
         self.own = appris.learned(zone, before, going_to, from_waypoint=from_waypoint)
         # vérifié pour les arrivées à pied, et au waypoint là où les deux départs se confondent
         self.vote = votes.Vote(self.own) if self.own and (not from_waypoint or zone in appris.MEME_DEPART) else None
+        # même sens mais plusieurs layouts : le vote ne suit qu'une partie dont la map ressemble à la tienne
+        # (Southern Forest : les vertes à côté suivaient des maps notées 0,32 à 0,38 ; les justes rejouées, 0,41 et plus)
+        self.vote_min = 0.4 if zone in appris.MEME_DEPART else 0.0
         self.plans = croquis.layouts(zone, from_waypoint)        # plans d'internet : plusieurs secondes par comparaison
         # la quête veut une sortie précise : les plans ne visent qu'elle, ou rien du tout s'ils ne la montrent pas
         self.going_to, self.unsure = going_to, False   # `unsure` : je ne sais pas laquelle des sorties est la bonne
