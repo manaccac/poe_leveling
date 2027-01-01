@@ -27,8 +27,8 @@ class Guide:
         self.from_waypoint = from_waypoint
         # chaque partie est calée sur son départ : porte d'entrée ou waypoint, jamais l'un pour l'autre
         self.own = appris.learned(zone, before, going_to, from_waypoint=from_waypoint)
-        # vérifié seulement pour les arrivées à pied
-        self.vote = votes.Vote(self.own) if self.own and not from_waypoint else None
+        # vérifié pour les arrivées à pied, et au waypoint là où les deux départs se confondent
+        self.vote = votes.Vote(self.own) if self.own and (not from_waypoint or zone in appris.MEME_DEPART) else None
         self.plans = croquis.layouts(zone, from_waypoint)        # plans d'internet : plusieurs secondes par comparaison
         # la quête veut une sortie précise : les plans ne visent qu'elle, ou rien du tout s'ils ne la montrent pas
         self.going_to, self.unsure = going_to, False   # `unsure` : je ne sais pas laquelle des sorties est la bonne

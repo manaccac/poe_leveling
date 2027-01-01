@@ -46,6 +46,8 @@ JUMP = 150            # la map a été perdue entre deux points : on ne sait pas
 SANS_PORTE = {"1_1_8", "2_6_8",   # Prisoner's Gate
               "1_2_1",            # The Southern Forest
               "1_3_7"}            # The Battlefront
+# le waypoint est à côté de l'arrivée à pied : les parties des deux départs servent pour les deux (mesuré sur 43 parties)
+MEME_DEPART = {"1_2_1"}     # The Southern Forest
 ARENAS = {"1_1_7_2", "2_6_7_2"}   # la porte de sortie mène à une arène dans la même zone, la map saute ensuite
 
 
@@ -186,7 +188,9 @@ def entry_known(visit):
 def usable(record, visit, going_to, who="moi-", from_waypoint=False):
     """La partie comme plan, ou None : il faut être parti du même genre d'endroit (porte ou waypoint)
     et avoir un chemin jusqu'à la sortie."""
-    if from_waypoint:
+    if visit["zone"] in MEME_DEPART:
+        entered_by_door = bool(visit.get("waypoint")) or entry_known(visit)
+    elif from_waypoint:
         entered_by_door = bool(visit.get("waypoint"))
     else:
         entered_by_door = not visit.get("waypoint") and entry_known(visit)
