@@ -145,7 +145,10 @@ class Guide:
     def compare_own(self, snapshot):
         walls, path, low, door = snapshot
         self.walk = float(np.linalg.norm(path - path[0], axis=1).max())
-        if not door:   # sans la porte d'entrée, le calage exact est impossible
+        # sans la porte d'entrée, le calage exact est impossible, sauf là où le jeu n'en montre pas : on cale sur ton départ
+        zone = getattr(self, "zone", None)
+        here = zone in appris.SANS_PORTE and (zone in appris.MEME_DEPART or not self.from_waypoint)
+        if not door and not here:
             return
         seen = comparer.observe(walls, path[0], path, comparer.SEARCH_DOOR)
         fits, mine, rows = {}, itineraire.dense(path), []
