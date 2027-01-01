@@ -166,7 +166,7 @@ class Hud:
     def next_exit(self):
         """La suite affichée, pour que la flèche dise la même chose."""
         area = self.state.data["area"]
-        move = self.tracker.next_move(area) if area else None
+        move = self.tracker.next_move(area, from_here=True) if area else None
         if not move:
             return None
         via, _, leg = move

@@ -419,9 +419,16 @@ class Tracker:
         """Les prochains changements de zone, avec leur indice."""
         return [(i, self.legs[i]) for i in self.pending() if self.legs[i].travel][:count]
 
-    def next_move(self, area_id):
-        """(zone du waypoint à prendre d'abord ou None, indice, étape suivante)."""
-        upcoming = self.upcoming(2)
+    def next_move(self, area_id, from_here=False):
+        """(zone du waypoint à prendre d'abord ou None, indice, étape suivante).
+
+        `from_here` (pour la flèche) : dans une zone du trajet, ce qui vient après elle ; les objectifs laissés en retard
+        restent au pense-bête. Dans une zone hors du trajet (ou retirée par le mode rush) : None, rien à en dire."""
+        upcoming = self.upcoming(len(self.legs))
+        if from_here and not is_town(area_id):
+            if self.current is None or self.legs[self.current].target != area_id:
+                return None
+            upcoming = [(i, leg) for i, leg in upcoming if i > self.current]
         if not upcoming:
             return None
         index, leg = upcoming[0]
