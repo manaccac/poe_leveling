@@ -151,7 +151,6 @@
   "reglage_coche": "Options > Map: tick \"{nom}\"",
   "reglage_gauche": "Options > Map: set \"{nom}\" fully left",
   "reglage_droite": "Options > Map: set \"{nom}\" fully right",
-  "reglage_taille": "the arrow needs the game at 1920×1080",
   "map_cachee": "I can't see the map: show it (Tab)",
   "map_floue": "I lost the map, move a bit",
   "fleche_prete": "Arrow ready: enter an area  (F10 = close)",

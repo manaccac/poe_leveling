@@ -151,7 +151,6 @@
   "reglage_coche": "Options > Map : coche « {nom} »",
   "reglage_gauche": "Options > Map : mets « {nom} » tout à gauche",
   "reglage_droite": "Options > Map : mets « {nom} » tout à droite",
-  "reglage_taille": "la flèche demande le jeu en 1920×1080",
   "map_cachee": "je ne vois pas la map : affiche-la (Tab)",
   "map_floue": "je ne vois plus bien la map, avance un peu",
   "fleche_prete": "Flèche prête : entre dans une zone  (F10 = fermer)",

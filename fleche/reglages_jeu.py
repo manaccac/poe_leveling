@@ -34,10 +34,8 @@ def lire(path):
     return _lu[1]
 
 
-def probleme(shape, path=None):
-    """Premier réglage à corriger : (sorte, nom), ou None. `shape` est celle de l'image capturée."""
-    if tuple(shape[:2]) != (1080, 1920):
-        return "taille", ""
+def probleme(path=None):
+    """Premier réglage à corriger : (sorte, nom), ou None."""
     values = lire(path or fichier())
     for key, name, kind, good in REGLES:
         try:

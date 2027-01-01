@@ -151,7 +151,6 @@
   "reglage_coche": "Options > Map: marca «{nom}»",
   "reglage_gauche": "Options > Map: pon «{nom}» a la izquierda del todo",
   "reglage_droite": "Options > Map: pon «{nom}» a la derecha del todo",
-  "reglage_taille": "la flecha necesita el juego en 1920×1080",
   "map_cachee": "no veo el mapa: muéstralo (Tab)",
   "map_floue": "ya no veo bien el mapa, avanza un poco",
   "fleche_prete": "Flecha lista: entra en una zona  (F10 = cerrar)",

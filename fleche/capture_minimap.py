@@ -24,13 +24,35 @@ def game_box():
     user32.GetWindowTextW(hwnd, title, 64)
     if title.value != "Path of Exile":
         return None
-    rect = wintypes.RECT()
-    user32.GetWindowRect(hwnd, ctypes.byref(rect))
-    return rect.left, rect.top, rect.right, rect.bottom
+    return inside(hwnd)
+
+
+def inside(hwnd):
+    """L'image du jeu sur le bureau, sans la bordure d'une fenêtre ; None si elle est réduite."""
+    rect, corner = wintypes.RECT(), wintypes.POINT()
+    user32.GetClientRect(hwnd, ctypes.byref(rect))
+    user32.ClientToScreen(hwnd, ctypes.byref(corner))
+    if rect.bottom < 400:
+        return None
+    return corner.x, corner.y, corner.x + rect.right, corner.y + rect.bottom
+
+
+def start_box():
+    """Là où dessiner avant la première capture : la fenêtre du jeu si elle existe, sinon l'écran principal."""
+    hwnd = user32.FindWindowW(None, "Path of Exile")
+    return hwnd and inside(hwnd) or (0, 0, user32.GetSystemMetrics(0), user32.GetSystemMetrics(1))
+
+
+def real_pixels():
+    """Coordonnées en vrais pixels, même quand Windows agrandit l'affichage (125 %, 150 %, courant en 2K et 4K)."""
+    try:
+        ctypes.windll.shcore.SetProcessDpiAwareness(2)
+    except (AttributeError, OSError):
+        user32.SetProcessDPIAware()
 
 
 def main():
-    user32.SetProcessDPIAware()
+    real_pixels()
     OUT.mkdir(exist_ok=True)
     offset, zone, entered, last, count = max(0, LOG.stat().st_size - 200_000), None, 0.0, 0.0, 0
     end = time.time() + 3 * 3600

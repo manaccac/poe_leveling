@@ -58,7 +58,14 @@ class State:
         STATE_FILE.write_text(json.dumps(self.data, indent=1), encoding="utf-8")
 
 
+def screen_scale(root):
+    """1 sur un écran 1080p, 1,33 en 2K, 2 en 4K ; au moins l'agrandissement choisi dans Windows."""
+    return max(1.0, root.winfo_screenheight() / 1080, root.winfo_fpixels("1i") / 96)
+
+
 class Hud:
+    scale = 1.0
+
     def __init__(self):
         self.state = State()
         d = self.state.data
@@ -80,6 +87,8 @@ class Hud:
         self.apply(self.reader.read())
 
         self.root = tk.Tk()
+        self.scale = screen_scale(self.root)
+        self.root.tk.call("tk", "scaling", self.scale * 96 / 72)   # toutes les polices suivent
         self.root.title("PoE Leveling HUD")
         self.root.overrideredirect(True)
         self.root.attributes("-topmost", True)
@@ -191,7 +200,7 @@ class Hud:
     @property
     def width(self):
         d = self.state.data
-        return MINI_WIDTH if d.get("mini") else COMPACT_WIDTH if d["compact"] else WIDTH
+        return round(self.scale * (MINI_WIDTH if d.get("mini") else COMPACT_WIDTH if d["compact"] else WIDTH))
 
     # --- clics traversants -------------------------------------------------
     def build_tab(self):

@@ -28,19 +28,20 @@ import atlas
 import barre_vie
 import boss
 import croquis
+import ecran
 import i18n
 from i18n import rendu
 import quetes
 import reglages_jeu
 import dynamique
 from guide import Guide
-from capture_minimap import AREA, LOG, game_box
+from capture_minimap import AREA, LOG, game_box, real_pixels, start_box
 import issues
 import morceaux
 import partage_layouts
 from minimap import MASKED, ROOT, borders, lines, unexplored
 
-CENTER = np.array((960, 520))  # ton perso sur l'écran
+CENTER = np.array((960, 520))  # ton perso sur l'écran (ramené à 1920x1080, voir ecran.py)
 WIDTH, HEIGHT, HOLE, TOP = 560, 76, "#010101", 974   # notre texte : au ras de la barre d'XP (1920x1080)
 SIZE, PAD = 3000, 200          # mosaïque à demi-échelle
 PANEL = 334                    # un panneau ouvert (inventaire, waypoint) décale tout l'écran d'autant
@@ -80,7 +81,9 @@ def open_panel(image):
 
     Le bord d'un panneau est une ligne droite de haut en bas (1 864 images : 0,85 au moins avec, 0,45 au plus sans)."""
     shift = 0
-    for middle, way in ((663, PANEL), (1257, -PANEL)):
+    for middle, way in ((663 - view.marge, PANEL), (1257 + view.marge, -PANEL)):   # collé au bord du vrai écran
+        if not 10 <= middle <= ecran.LARGEUR - 11:
+            continue
         gray = cv2.cvtColor(image[200:900, middle - 10:middle + 11], cv2.COLOR_BGR2GRAY).astype(int)
         step = gray[:, 2:] - gray[:, :-2]
         if max((step > 6).mean(axis=0).max(), (step < -6).mean(axis=0).max()) > 0.65:
@@ -129,6 +132,16 @@ def visible():
 
 
 VISIBLE = visible()
+view, ALL_MASKED = ecran.Ecran(), list(MASKED)   # la fenêtre du jeu ; les zones d'interface d'un écran 16:9
+
+
+def fit(box):
+    """La fenêtre du jeu a changé de taille ou de place : tout s'y adapte."""
+    global view, VISIBLE
+    view = ecran.Ecran(box)
+    MASKED[:] = view.caches(ALL_MASKED)   # la même liste sert dans minimap
+    VISIBLE = visible()
+    note(f"écran {box[2] - box[0]}x{box[3] - box[1]}, échelle {view.echelle:.2f}")
 
 
 class Tracker:
@@ -206,9 +219,9 @@ class Tracker:
         self.panel = open_panel(image)
         mask = lines(image)
         if self.panel > 0:     # rien de la map sous le panneau
-            mask[:, :670] = 0
+            mask[:, :max(0, 670 - view.marge)] = 0
         elif self.panel < 0:
-            mask[:, 1250:] = 0
+            mask[:, 1250 + view.marge:] = 0
         self.pixels = int(np.count_nonzero(mask))
         self.blind += 1
         shown = False
@@ -458,7 +471,9 @@ def grab():
     box = game_box()
     if not box:
         return None
-    image = cv2.cvtColor(np.asarray(ImageGrab.grab(bbox=box, all_screens=True)), cv2.COLOR_RGB2BGR)
+    if box != view.box:
+        fit(box)
+    image = view.lire(cv2.cvtColor(np.asarray(ImageGrab.grab(bbox=box, all_screens=True)), cv2.COLOR_RGB2BGR))
     # notre propre flèche apparaît sur la capture : on l'efface avant de lire la map
     left = CENTER[0] - WIDTH // 2
     image[TOP:TOP + HEIGHT, left:left + WIDTH] = 0
@@ -599,7 +614,8 @@ def watch(results):
                     walked = tracker.walked
                     wanted_trial = bool(leg) and {"type": "fais_trial"} in leg["faire"] and quetes.trials_wanted()
                     tracker.wants_trial = wanted_trial and not tracker.trial_done
-                    wrong = reglages_jeu.probleme(image.shape)
+                    wrong = reglages_jeu.probleme()
+                    tracker.resized = view.echelle != 1 or getattr(tracker, "resized", False)
                     tracker.mauvais = bool(wrong) or getattr(tracker, "mauvais", False)   # partie jamais enregistrée
                     tracker.frames = getattr(tracker, "frames", 0) + 1
                     placed = tracker.feed(image)
@@ -789,14 +805,15 @@ def compass(angle):
 
 def show():
     user32 = ctypes.windll.user32
-    user32.SetProcessDPIAware()
+    real_pixels()
+    fit(start_box())
     root = tk.Tk()
     root.overrideredirect(True)
     root.attributes("-topmost", True)
     root.attributes("-transparentcolor", HOLE)
-    root.geometry(f"{WIDTH}x{HEIGHT}+{CENTER[0] - WIDTH // 2}+{TOP}")  # en bas de l'écran
-    canvas = tk.Canvas(root, width=WIDTH, height=HEIGHT, bg=HOLE, highlightthickness=0)
+    canvas = tk.Canvas(root, bg=HOLE, highlightthickness=0)
     canvas.pack()
+
     def click_through(window):
         """Clics traversants, sans prendre le focus au jeu."""
         hwnd = user32.GetParent(window.winfo_id())
@@ -810,9 +827,20 @@ def show():
     rose.overrideredirect(True)
     rose.attributes("-topmost", True)
     rose.attributes("-transparentcolor", HOLE)
-    rose.geometry(f"{ROSE}x{ROSE}+{CENTER[0] - ROSE // 2}+{CENTER[1] - ROSE // 2}")
-    dial = tk.Canvas(rose, width=ROSE, height=ROSE, bg=HOLE, highlightthickness=0)
+    dial = tk.Canvas(rose, bg=HOLE, highlightthickness=0)
     dial.pack()
+
+    def settle():
+        """Met les deux fenêtres à la taille et à la place du jeu : le texte en bas, la boussole sur ton perso."""
+        for window, inner, width, height, corner in (
+                (root, canvas, WIDTH, HEIGHT, (CENTER[0] - WIDTH // 2, TOP)),
+                (rose, dial, ROSE, ROSE, CENTER - ROSE // 2)):
+            x, y = view.place(*corner)
+            width, height = view.taille(width), view.taille(height)
+            inner.config(width=width, height=height)
+            window.geometry(f"{width}x{height}+{x}+{y}")
+
+    settle()
     root.update_idletasks()
     click_through(rose)
 
@@ -820,31 +848,40 @@ def show():
         global drawn
         canvas.delete("all")
         dial.delete("all")
-        drawn = angle
+        drawn, size = angle, view.taille
         if angle is not None:
             for width, color in ((16, "#14110f"), (9, "#5dff5d" if sure else "#ffa030")):
-                dial.create_line(*compass(angle), fill=color, width=width, arrow="last", arrowshape=(24, 28, 12))
+                dial.create_line(*compass(angle), fill=color, width=size(width), arrow="last",
+                                 arrowshape=(size(24), size(28), size(12)))
+        dial.scale("all", 0, 0, view.echelle, view.echelle)
         # juste au-dessus de la barre d'XP, entre les fioles et les compétences : rien à cliquer là
-        low = HEIGHT - 2
+        low, middle = size(HEIGHT - 2), size(WIDTH) / 2
         box = canvas.create_rectangle(0, 0, 0, 0, fill="#14110f", outline="#e0b354")
         words = f"?  {message}" if unknown else message
-        items = [canvas.create_text(WIDTH / 2, low - (19 if todo else 4), anchor="s", text=words, fill="#e8e0d0",
-                                    width=WIDTH - 16, justify="center", font=("Segoe UI Semibold", -14))]
+        items = [canvas.create_text(middle, low - size(19 if todo else 4), anchor="s", text=words, fill="#e8e0d0",
+                                    width=size(WIDTH - 16), justify="center", font=("Segoe UI Semibold", -size(14)))]
         if todo:   # la flèche, puis les étapes de quête dans l'ordre
-            items.append(canvas.create_text(WIDTH / 2, low - 3, anchor="s", text=todo, fill="#e0b354",
-                                            font=("Segoe UI Semibold", -12)))
+            items.append(canvas.create_text(middle, low - size(3), anchor="s", text=todo, fill="#e0b354",
+                                            font=("Segoe UI Semibold", -size(12))))
         edges = [canvas.bbox(item) for item in items]
-        canvas.coords(box, min(e[0] for e in edges) - 8, min(e[1] for e in edges) - 2,   # pas plus large que le texte
-                      max(e[2] for e in edges) + 8, low)
+        canvas.coords(box, min(e[0] for e in edges) - size(8), min(e[1] for e in edges) - size(2),   # pas plus large que le texte
+                      max(e[2] for e in edges) + size(8), low)
 
-    draw(None, i18n.t("fleche_prete"))
+    last = [(None, i18n.t("fleche_prete")), {}]   # dernier affichage, à refaire si le jeu change de taille
+    draw(*last[0])
+    settled = [view]
     results = queue.Queue()
     threading.Thread(target=watch, args=(results,), daemon=True).start()
 
     def poll():
         while not results.empty():
             angle, message, sure, todo, unknown = results.get()
-            draw(angle, message or i18n.t("en_ville"), sure, unknown=unknown, todo=todo)
+            last[:] = (angle, message or i18n.t("en_ville"), sure), dict(unknown=unknown, todo=todo)
+            draw(*last[0], **last[1])
+        if settled[0] is not view:
+            settled[0] = view
+            settle()
+            draw(*last[0], **last[1])
         if user32.GetAsyncKeyState(KEY_QUIT) & 0x8000:
             root.destroy()
             return

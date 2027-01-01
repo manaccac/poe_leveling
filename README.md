@@ -10,7 +10,7 @@ A leveling helper for **Path of Exile 1**: an on-screen guide that tells you wha
 2. Unzip the whole folder (keep `app` and `_internal` next to the exe).
 3. Start the game, then run `PoELeveling.exe`. Windows may warn that the app is unknown because it is not signed: click **More info**, then **Run anyway**.
 
-**Requirements:** game client in English, 1920×1080, windowed fullscreen.
+**Requirements:** game client in English, windowed fullscreen. The screen size (1080p, 1440p, 4K, 16:10, 21:9) is detected automatically. Outside 1080p this is new and your runs are not shared yet.
 
 **Language:** the tool starts in French. To switch, open the guide menu **☰** and choose the interface language (English, Spanish or French).
 
