@@ -1,6 +1,6 @@
 """Fabrique dist/PoELeveling/. Relancer après une modification : tes parties et réglages de dist/ sont gardés.
 
-`python construire_exe.py amis` fabrique dist/PoELeveling-amis.zip, sans rien de personnel."""
+`python construire_exe.py amis` fabrique dist/PoELeveling.zip, sans rien de personnel."""
 import ast
 import shutil
 import subprocess
@@ -48,6 +48,6 @@ for nom in filter(None, suivis):
 if AMIS:
     shutil.copy2(ROOT / "LISEZ-MOI.txt", CIBLE)
     shutil.copy2(ROOT / "reglages-map.png", CIBLE)
-    print("Prêt :", shutil.make_archive(str(ROOT / "dist" / "PoELeveling-amis"), "zip", CIBLE.parent))
+    print("Prêt :", shutil.make_archive(str(ROOT / "dist" / "PoELeveling"), "zip", CIBLE.parent))
 else:
     print("Prêt :", CIBLE / "PoELeveling.exe")

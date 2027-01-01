@@ -6,7 +6,7 @@ A leveling helper for **Path of Exile 1**: an on-screen guide that tells you wha
 
 ## Install
 
-1. Download `PoELeveling-amis.zip` from the release page.
+1. Download `PoELeveling.zip` from the release page.
 2. Unzip the whole folder (keep `app` and `_internal` next to the exe).
 3. Start the game, then run `PoELeveling.exe`. Windows may warn that the app is unknown because it is not signed: click **More info**, then **Run anyway**.
 
