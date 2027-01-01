@@ -39,8 +39,6 @@ def save(tracker, zone, came_from, went_to, seed, walked_out, names, folder=FOLD
     frames = getattr(tracker, "frames", 0)
     if len(tracker.path) < 0.5 * frames or getattr(tracker, "unseen", 0) >= 10 and not getattr(tracker, "proven", True):
         visit["prive"] = True
-    if getattr(tracker, "resized", False):   # autre taille d'écran que 1080p : pas encore vérifiée sur une vraie partie
-        visit["prive"] = True
     if not getattr(tracker, "walked", True):
         visit["waypoint"] = True   # partie commencée sur le waypoint : sert aux prochaines arrivées par là
     if getattr(tracker, "boss", None):   # là où tu étais quand il a parlé

@@ -615,7 +615,6 @@ def watch(results):
                     wanted_trial = bool(leg) and {"type": "fais_trial"} in leg["faire"] and quetes.trials_wanted()
                     tracker.wants_trial = wanted_trial and not tracker.trial_done
                     wrong = reglages_jeu.probleme()
-                    tracker.resized = view.echelle != 1 or getattr(tracker, "resized", False)
                     tracker.mauvais = bool(wrong) or getattr(tracker, "mauvais", False)   # partie jamais enregistrée
                     tracker.frames = getattr(tracker, "frames", 0) + 1
                     placed = tracker.feed(image)

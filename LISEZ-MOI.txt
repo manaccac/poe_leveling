@@ -17,10 +17,9 @@ Et garde la grande map affichée en jeu (touche Tab) : c'est elle que la flèche
 Si un réglage est faux, la flèche te le dit et n'enregistre rien.
 
 Prévu pour un jeu en anglais, en mode fenêtré plein écran. La taille de l'écran (1080p, 2K, 4K, écran large) est
-détectée toute seule. Hors 1080p, tes parties restent chez toi : elles ne sont pas encore partagées.
+détectée toute seule.
 F8 verrouille le guide, F9 change sa taille (détaillé, compact, mini), F10 ferme la flèche.
 
 ---
 In English: unzip everything, start the game, run PoELeveling.exe. Menu ☰ to share runs (off by default).
 Game in English, windowed fullscreen. Screen size (1080p, 1440p, 4K, ultrawide) is detected automatically.
-Outside 1080p, your runs stay on your PC: they are not shared yet.
